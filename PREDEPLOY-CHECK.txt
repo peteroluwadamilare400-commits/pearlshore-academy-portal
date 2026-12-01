@@ -1,0 +1,16 @@
+admin-reset-password.html: script tags 2/2 — PASS
+  inline JavaScript syntax: PASS
+admin.html: script tags 2/2 — PASS
+  inline JavaScript syntax: PASS
+biology-practicals.html: script tags 2/2 — PASS
+  inline JavaScript syntax: PASS
+forgot-password.html: script tags 2/2 — PASS
+  inline JavaScript syntax: PASS
+index.html: script tags 2/2 — PASS
+  inline JavaScript syntax: PASS
+live.html: script tags 2/2 — PASS
+  inline JavaScript syntax: PASS
+login.html: script tags 2/2 — PASS
+  inline JavaScript syntax: PASS
+reset-password.html: script tags 2/2 — PASS
+  inline JavaScript syntax: PASS

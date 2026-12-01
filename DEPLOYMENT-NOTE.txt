@@ -1,0 +1,11 @@
+PEARLSHORE ACADEMY — NETLIFY DEPLOYMENT PACKAGE
+
+The six updated core HTML pages are: index.html, admin.html, biology-practicals.html, live.html, forgot-password.html, and reset-password.html.
+
+Two support pages are also included because the updated pages refer to them: login.html and admin-reset-password.html. The assets/ folder is included.
+
+DEPLOYMENT: Extract this ZIP and upload the CONTENTS of this folder to the Netlify site publish directory (do not upload the ZIP itself). Keep all HTML files at the site root so the relative page links and recovery redirects resolve.
+
+SUPABASE: Confirm that the deployed site URL and the full password-recovery URLs are allowed in Supabase Authentication URL Configuration. The password recovery page is reset-password.html; the admin recovery page is admin-reset-password.html.
+
+IMPORTANT: This package has been assembled from the latest files available in the project library. A successful local packaging check does not prove live Supabase authentication or Netlify deployment; those must be tested after deployment.

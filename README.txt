@@ -1,0 +1,1 @@
+Assets directory retained for website assets. The supplied ZIP contained no separate image, stylesheet, or JavaScript asset files here. Check index.html for embedded assets before adding external files.
