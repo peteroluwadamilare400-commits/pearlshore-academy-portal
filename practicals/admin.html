@@ -1,1 +1,166 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b68"><title>Pearlshore Academy | Admin Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#123b68;--blue:#1769aa;--gold:#f2b544;--ink:#1d2939;--muted:#667085;--bg:#f3f6fa;--line:#e5eaf0;--red:#b42318;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#102f52,var(--navy));color:#fff;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.crest{width:46px;height:46px;border:3px solid var(--gold);border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800}
+h1{font-size:clamp(20px,3vw,28px);margin:0}.sub{margin:5px 0 0;color:#d6e4f2;font-size:13px}
+main{max-width:1150px;margin:28px auto;padding:0 16px 48px}.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 5px 20px #1d29390a}
+.login{max-width:460px;margin:45px auto}.login h2{margin-top:0;color:var(--navy)}label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cfd8e3;border-radius:8px;font:inherit}button{border:0;border-radius:8px;background:var(--blue);color:#fff;padding:11px 15px;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.secondary{background:#e8eef5;color:var(--navy)}.danger{background:#a93226}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.hint{font-size:13px;color:var(--muted);line-height:1.5}.message{font-size:14px;line-height:1.5;margin-top:14px;overflow-wrap:anywhere}.error{color:var(--red)}.success{color:var(--green)}.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.topline h2{color:var(--navy);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{display:block;color:var(--navy);font-size:27px;margin-top:7px}
+.section{margin-top:18px}.section h3{color:var(--navy);margin:0 0 12px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f7f9fc}td textarea{min-width:180px;min-height:60px}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.notice{background:#fff8e6;border:1px solid #f2d38b;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.login{margin:20px auto}.panel,.stat{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="crest">PA</div><div><h1>Pearlshore Academy</h1><p class="sub">Administrator Dashboard · Learning Hub</p></div></div><strong>ADMIN PORTAL</strong></header>
+<main>
+<section id="loginPanel" class="panel login">
+<h2 id="loginTitle">Administrator sign in</h2>
+<p class="hint">Use the administrator email and password registered in this Supabase project.</p>
+<div id="recoveryNotice" class="notice hidden">Password recovery link detected. Enter and confirm a new password below, then save it.</div>
+<form id="loginForm">
+<label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="Administrator email">
+<div id="currentPasswordGroup"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Current password"></div>
+<div id="newPasswordGroup" class="hidden"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password"></div>
+<div class="actions"><button id="loginBtn" type="submit">Sign in</button><button id="resetBtn" class="secondary" type="button">Send password reset email</button><button id="savePasswordBtn" class="hidden" type="button">Save new password</button></div>
+</form>
+<p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+<p id="environmentMessage" class="hint"></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="topline"><div><h2>Administrator overview</h2><p id="signedInAs" class="hint"></p></div><div class="actions"><button id="refreshBtn" class="secondary">Refresh data</button><button id="logoutBtn" class="danger">Sign out</button></div></div>
+<div class="stats"><div class="stat"><span>Exam results</span><strong id="examCount">0</strong></div><div class="stat"><span>Assignment submissions</span><strong id="assignmentCount">0</strong></div><div class="stat"><span>Reviewed assignments</span><strong id="reviewedCount">0</strong></div></div>
+<section class="panel section"><h3>Student exam results</h3><div class="table-wrap"><table><thead><tr><th>Exam</th><th>Student ID</th><th>Score</th><th>Percentage</th><th>Date</th></tr></thead><tbody id="examRows"></tbody></table></div></section>
+<section class="panel section"><h3>Assignment submissions</h3><div class="table-wrap"><table><thead><tr><th>Assignment</th><th>Student ID</th><th>Answer</th><th>Submitted</th><th>Teacher review</th></tr></thead><tbody id="assignmentRows"></tbody></table></div></section>
+<p id="dataMessage" class="message" role="status"></p>
+</section>
+</main><footer>© 2026–2027 Pearlshore Academy. All Rights Reserved.</footer>
+<script>
+(() => {
+  "use strict";
+  const SUPABASE_URL = "https://jilojjpubowilzhpvcsu.supabase.co";
+  // Browser-safe publishable key for the same project. Never use service_role/secret keys here.
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HQlal2yCVYP8sv8Fb8mp6A_HLNf3q0N";
+  const ADMIN_EMAIL = "peteroluwadamilare400@gmail.com";
+  const $ = id => document.getElementById(id);
+  const say = (id, text, kind="") => { $(id).textContent=text; $(id).className="message "+kind; };
+  // Supabase can return recovery sessions through either an implicit-flow hash
+  // (type=recovery) or a PKCE ?code=... callback.
+  const recoveryMode = () => {
+    const params = new URLSearchParams(location.search);
+    return location.hash.includes("type=recovery") ||
+      params.get("type") === "recovery" ||
+      params.has("code");
+  };
+  if (!window.supabase?.createClient) { say("loginMessage","Supabase JavaScript library failed to load. Check internet access and reload.","error"); return; }
+  const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  });
+  let user=null, exams=[], assignments=[];
+  $("email").value=ADMIN_EMAIL;
+  $("environmentMessage").textContent = "Project: "+new URL(SUPABASE_URL).host+" · Page: "+location.origin+
+    (location.protocol==="file:" ? " · Local file mode: use a hosted HTTPS page for final browser testing." : "");
+  function setRecoveryUI(on){
+    $("recoveryNotice").classList.toggle("hidden",!on);
+    $("currentPasswordGroup").classList.toggle("hidden",on);
+    $("password").required=!on;
+    $("newPasswordGroup").classList.toggle("hidden",!on);
+    $("newPassword").required=on;$("confirmPassword").required=on;
+    $("loginBtn").classList.toggle("hidden",on);
+    $("resetBtn").classList.toggle("hidden",on);
+    $("savePasswordBtn").classList.toggle("hidden",!on);
+    $("loginTitle").textContent=on?"Set a new password":"Administrator sign in";
+  }
+  let inRecovery=recoveryMode(); setRecoveryUI(inRecovery);
+  function addCell(tr,value){const td=document.createElement("td");td.textContent=value==null?"":String(value);tr.appendChild(td);return td;}
+  function date(v){return v?new Date(v).toLocaleString():"—";}
+  async function verifyAdmin(){
+    const {data:{user:u},error:userErr}=await client.auth.getUser();
+    if(userErr) throw userErr;if(!u) throw new Error("No authenticated user was returned.");
+    if((u.email||"").toLowerCase()!==ADMIN_EMAIL) throw new Error("Signed in with "+(u.email||"an unexpected account")+". Sign out and use the registered administrator email.");
+    // Check the actual user_roles row. RLS must permit an authenticated admin to read their own role,
+    // or replace this check with a correctly deployed SECURITY DEFINER RPC.
+    const {data:roleRows,error:roleError}=await client.from("user_roles").select("role").eq("user_id",u.id).limit(1);
+    if(roleError) throw new Error("Password accepted, but administrator role verification could not read public.user_roles: "+roleError.message+". Check the table's SELECT RLS policy or use a secure is_academy_admin() RPC.");
+    if(!roleRows?.some(x=>x.role==="admin")) throw new Error("Password accepted, but this signed-in user does not have the admin role in public.user_roles.");
+    user=u;return true;
+  }
+  async function load(){
+    say("dataMessage","Loading dashboard data…");
+    const [a,b]=await Promise.all([
+      client.from("academy_exam_results").select("*").order("created_at",{ascending:false}),
+      client.from("academy_assignment_submissions").select("*").order("created_at",{ascending:false})
+    ]);
+    if(a.error) throw new Error("Exam results: "+a.error.message);
+    if(b.error) throw new Error("Assignment submissions: "+b.error.message);
+    exams=a.data||[];assignments=b.data||[];
+    $("examCount").textContent=exams.length;$("assignmentCount").textContent=assignments.length;
+    $("reviewedCount").textContent=assignments.filter(x=>x.status==="reviewed").length;
+    const er=$("examRows");er.replaceChildren();
+    if(!exams.length){const tr=er.insertRow();const td=tr.insertCell();td.colSpan=5;td.textContent="No exam results yet.";returnAfterExam();}
+    else exams.forEach(x=>{const tr=er.insertRow();addCell(tr,x.exam_title||x.title);addCell(tr,x.user_id);addCell(tr,(x.score??"")+" / "+(x.total_questions??""));addCell(tr,x.percentage==null?"":Number(x.percentage).toFixed(2)+"%");addCell(tr,date(x.created_at));});
+    function returnAfterExam(){}
+    const ar=$("assignmentRows");ar.replaceChildren();
+    if(!assignments.length){const tr=ar.insertRow();const td=tr.insertCell();td.colSpan=5;td.textContent="No assignment submissions yet.";}
+    assignments.forEach(x=>{
+      const tr=ar.insertRow();addCell(tr,(x.subject||"")+" — "+(x.title||""));addCell(tr,x.user_id);addCell(tr,x.answer);addCell(tr,date(x.created_at));
+      const td=tr.insertCell(),feedback=document.createElement("textarea"),status=document.createElement("select"),save=document.createElement("button");
+      feedback.value=x.teacher_feedback||"";feedback.placeholder="Teacher feedback";
+      ["submitted","reviewed","returned"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;status.appendChild(o);});status.value=x.status||"submitted";
+      save.textContent="Save";save.type="button";save.addEventListener("click",async()=>{save.disabled=true;try{const {error}=await client.from("academy_assignment_submissions").update({teacher_feedback:feedback.value,status:status.value,updated_at:new Date().toISOString()}).eq("id",x.id);if(error)throw error;say("dataMessage","Review saved.","success");await load();}catch(e){say("dataMessage",e.message,"error");}finally{save.disabled=false;}});
+      td.append(feedback,status,save);
+    });
+    say("dataMessage","Dashboard data loaded.","success");
+  }
+  async function enterDashboard(){
+    await verifyAdmin();$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedInAs").textContent="Signed in as "+user.email;
+    try{await load();}catch(e){say("dataMessage",e.message,"error");}
+  }
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault();const btn=$("loginBtn");btn.disabled=true;btn.textContent="Signing in…";
+    const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+    try{
+      const {data,error}=await client.auth.signInWithPassword({email,password});
+      if(error){
+        if(/invalid login credentials/i.test(error.message)){
+          throw new Error("Supabase rejected this email/password pair before administrator-role verification. Check that this is the correct Supabase project and account. If the password was recently reset, request a fresh reset email, open the newest link, set the password on this page, then return here and sign in. If the reset link opens a different site, add this page URL to Supabase Authentication > URL Configuration > Redirect URLs.");
+        }
+        throw error;
+      }
+      if(!data.user) throw new Error("Supabase returned no user.");
+      await enterDashboard();
+    }catch(err){say("loginMessage",err.message||"Sign-in failed.","error");}
+    finally{btn.disabled=false;btn.textContent="Sign in";}
+  });
+  $("resetBtn").addEventListener("click",async()=>{
+    const email=$("email").value.trim().toLowerCase();if(!email){say("loginMessage","Enter your administrator email first.","error");return;}
+    // Return to this exact page without carrying stale query/hash parameters.
+    const redirectTo=location.protocol==="file:"?undefined:(location.origin+"/practicals/admin-reset-password.html");
+    try{const {error}=await client.auth.resetPasswordForEmail(email,redirectTo?{redirectTo}:undefined);if(error)throw error;say("loginMessage","Password recovery email requested. Open the newest email on the same device/browser and follow its link. If prompted, set the new password on this page.","success");}
+    catch(e){say("loginMessage","Reset request failed: "+e.message,"error");}
+  });
+  $("savePasswordBtn").addEventListener("click",async()=>{
+    const p=$("newPassword").value,c=$("confirmPassword").value;if(p.length<8){say("loginMessage","Use at least 8 characters.","error");return;}if(p!==c){say("loginMessage","The two passwords do not match.","error");return;}
+    const btn=$("savePasswordBtn");btn.disabled=true;
+    try{const {error}=await client.auth.updateUser({password:p});if(error)throw error;inRecovery=false;setRecoveryUI(false);$("password").value="";$("newPassword").value="";$("confirmPassword").value="";history.replaceState(null,"",location.pathname+location.search);say("loginMessage","Password updated in this Supabase project. Now sign in using the new password.","success");await client.auth.signOut();}
+    catch(e){say("loginMessage","Could not update password: "+e.message,"error");}
+    finally{btn.disabled=false;}
+  });
+  $("refreshBtn").addEventListener("click",()=>load().catch(e=>say("dataMessage",e.message,"error")));
+  $("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();user=null;$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");say("loginMessage","Signed out.","success");});
+  client.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"){inRecovery=true;setRecoveryUI(true);say("loginMessage","Recovery link accepted. Set your new password below.","success");}if(!session&&$("dashboard")){$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");}});
+  client.auth.getSession().then(async({data,error})=>{if(error){say("loginMessage","Session check: "+error.message,"error");return;}if(data.session&&!inRecovery){try{await enterDashboard();}catch(e){await client.auth.signOut();say("loginMessage",e.message,"error");}}}).catch(e=>say("loginMessage",e.message,"error"));
+})();
+</script>
+</body></html>
