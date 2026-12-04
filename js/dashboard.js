@@ -68,7 +68,7 @@
 
   const zoom = $("zoomClassroomBtn");
   if (zoom) {
-    zoom.href = "live.html";
+    zoom.href = "/practicals/live.html";
   }
 
   loadDashboard();
