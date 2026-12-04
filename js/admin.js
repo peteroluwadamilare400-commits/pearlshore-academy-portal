@@ -24,7 +24,7 @@
       return;
     }
 
-    const { data, error } = await client.rpc("is_current_user_admin");
+    const { data, error } = await client.rpc("is_academy_admin");
     if (error) {
       status.textContent = "Could not verify administrator access: " + error.message;
       return;
