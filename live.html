@@ -9,11 +9,11 @@
 :root{--green:#123b35;--green2:#1d6255;--gold:#e9b949;--ink:#18302c;--muted:#63736f;--paper:#f4f7f5}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
 header{background:linear-gradient(120deg,var(--green),var(--green2));color:white;padding:22px 18px}.wrap{max-width:1050px;margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:1.05rem;font-weight:800;letter-spacing:.04em}.brand span{display:block;color:#dcebe6;font-size:.78rem;font-weight:500;letter-spacing:.12em}
-nav,.actions{display:flex;gap:10px;flex-wrap:wrap}nav a,.btn{display:inline-block;text-decoration:none;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}nav a{color:white;border:1px solid #ffffff55}
-main{padding:34px 18px 56px}.hero{padding:30px;border-radius:18px;background:white;box-shadow:0 8px 28px #163d3210}.eyebrow{color:var(--green2);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:1.05rem;font-weight:800;letter-spacing:.04em}.brand span{display:block;color:#dcebe6;font-size:.72rem;margin-top:2px}
+nav,.actions{display:flex;gap:10px;flex-wrap:wrap}nav a,.btn{display:inline-block;text-decoration:none;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}nav a{color:white;background:#ffffff12}
+main{padding:34px 18px 56px}.hero{padding:30px;border-radius:18px;background:white;box-shadow:0 8px 28px #163d3210}.eyebrow{color:var(--green2);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
 h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:10px 0 14px;color:var(--green)}.lead{font-size:1.08rem;color:var(--muted);max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}.card{background:white;padding:22px;border-radius:15px;border:1px solid #e4ebe7}.card h2{margin:0 0 8px;color:var(--green);font-size:1.12rem}.card p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}.card{background:white;padding:22px;border-radius:15px;border:1px solid #e4ebe7}.card h2{margin:0 0 8px;color:var(--green)}
 .notice{margin-top:20px;background:#fff8e6;border-left:4px solid var(--gold);padding:15px 17px;border-radius:8px;color:#604b1d}.status{margin-top:18px;padding:12px 14px;border-radius:9px;background:#eaf4ef;color:var(--green);font-size:.92rem}
 .primary{background:var(--green);color:white}.secondary{background:#e8efeb;color:var(--green)}footer{text-align:center;color:var(--muted);padding:22px 16px;font-size:.88rem}
 #authMessage{display:none;margin:18px 0;padding:16px;background:#fff;border:1px solid #ead8a8;border-radius:12px}#pageContent{display:none}
@@ -23,10 +23,10 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:10px 0 14px;color:var
 <body>
 <header><div class="wrap top">
   <div class="brand">PEARLSHORE ACADEMY<span>LEARN • EXPLORE • EXCEL</span></div>
-  <nav><a href="/practicals/index.html">Student Dashboard</a><a href="/practicals/biology-practicals.html">Science Practicals</a></nav>
+  <nav><a href="/index.html">Student Dashboard</a><a href="/biology-practicals.html">Science Practicals</a></nav>
 </div></header>
 <main class="wrap">
-  <section id="authMessage"><strong>Sign-in required</strong><p>Please sign in to your Pearlshore Academy account to access this page.</p><a class="btn primary" href="/practicals/login.html">Go to Login</a></section>
+  <section id="authMessage"><strong>Sign-in required</strong><p>Please sign in to your Pearlshore Academy account to access this page.</p><a class="btn primary" href="/login.html">Go to Login</a></section>
   <section id="pageContent">
     <div class="hero">
       <div class="eyebrow">Pearlshore Academy • Science Department</div>
@@ -34,15 +34,15 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:10px 0 14px;color:var
       <p class="lead">A learning space for guided science lessons, practical demonstrations, class discussions and revision activities.</p>
       <div class="status" id="accountStatus">Checking your account…</div>
       <div class="actions" style="margin-top:20px">
-        <a class="btn primary" href="/practicals/biology-practicals.html">Open Science Practicals</a>
-        <a class="btn secondary" href="/practicals/index.html">Back to Dashboard</a>
+        <a class="btn primary" href="/biology-practicals.html">Open Science Practicals</a>
+        <a class="btn secondary" href="/index.html">Back to Dashboard</a>
         <button class="btn secondary" id="signOutBtn" type="button">Sign Out</button>
       </div>
     </div>
     <div class="grid">
       <article class="card"><h2>Live Lessons</h2><p>Use the lesson link or joining instructions shared by your teacher when a live class is scheduled.</p></article>
       <article class="card"><h2>Practical Demonstrations</h2><p>Review practical activities and follow your teacher’s instructions carefully during demonstrations.</p></article>
-      <article class="card"><h2>Questions & Discussion</h2><p>Prepare your questions, participate respectfully and keep your science notes ready.</p></article>
+      <article class="card"><h2>Questions &amp; Discussion</h2><p>Prepare your questions, participate respectfully and keep your science notes ready.</p></article>
     </div>
     <div class="notice"><strong>Class notice:</strong> A live video stream is not embedded yet. Your teacher or school administrator must provide the approved live-class link and schedule.</div>
   </section>
@@ -80,7 +80,7 @@ if (!window.supabase) {
   document.getElementById("signOutBtn").addEventListener("click", async () => {
     const {error} = await client.auth.signOut();
     if (error) { accountStatus.textContent = "Unable to sign out. Please try again."; return; }
-    window.location.href = "/practicals/login.html";
+    window.location.href = "/login.html";
   });
   checkSession();
   client.auth.onAuthStateChange(() => checkSession());
