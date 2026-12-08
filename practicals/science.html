@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,6 +83,8 @@
       margin-top: 12px;
     }
 
+    .status a { color: #087c68; }
+
     footer {
       text-align: center;
       padding: 20px;
@@ -94,7 +95,6 @@
 </head>
 
 <body>
-
 <header>
   <h1>Pearlshore Academy</h1>
   <p>AI Science Terms Search Engine</p>
@@ -102,55 +102,52 @@
 </header>
 
 <main>
-
   <section class="search-card">
     <h2>Search Science Terms</h2>
 
     <form id="scienceForm">
-
-      <select id="subject">
+      <label for="subject">Science subject</label>
+      <select id="subject" name="subject">
         <option value="General Science">General Science</option>
         <option value="Biology">Biology</option>
         <option value="Chemistry">Chemistry</option>
         <option value="Physics">Physics</option>
-        <option value="Environmental Science">
-          Environmental Science
-        </option>
+        <option value="Environmental Science">Environmental Science</option>
       </select>
 
+      <label for="scienceTerm">Question or science term</label>
       <input
         type="search"
         id="scienceTerm"
-        placeholder="Enter a scientific term..."
+        name="term"
+        placeholder="Enter a scientific term or question..."
         maxlength="150"
         required
       >
 
-      <button type="submit" id="searchButton">
+      <button type="submit" id="searchButton" disabled>
         Search Science
       </button>
-
-      <p class="status" id="status" aria-live="polite"></p>
+      <p class="status" id="status" aria-live="polite">Checking your sign-in…</p>
     </form>
   </section>
 
   <section class="result-card" id="resultCard" hidden>
     <h2>Search Results</h2>
-
     <div id="answer"></div>
-
     <div class="sources">
       <h3>References and Sources</h3>
       <div id="sources"></div>
     </div>
   </section>
-
 </main>
 
 <footer>
   © 2026 - 2027 Pearlshore Academy. All Rights Reserved.
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase.js"></script>
 <script>
 "use strict";
 
@@ -162,6 +159,50 @@ const statusBox = document.getElementById("status");
 const resultCard = document.getElementById("resultCard");
 const answerBox = document.getElementById("answer");
 const sourcesBox = document.getElementById("sources");
+const client = window.supabaseClient;
+let currentSession = null;
+
+function showSignedOut(message = "Sign in to use Science Search.") {
+  currentSession = null;
+  button.disabled = true;
+  statusBox.replaceChildren(document.createTextNode(message + " "));
+  const loginLink = document.createElement("a");
+  loginLink.href = "/login.html";
+  loginLink.textContent = "Sign in";
+  statusBox.appendChild(loginLink);
+}
+
+function showSignedIn(session) {
+  currentSession = session;
+  button.disabled = false;
+  statusBox.textContent = "Signed in. Your science searches are saved to your account.";
+}
+
+async function initializeAuth() {
+  if (!client) {
+    showSignedOut("The sign-in service is unavailable. Please try again later.");
+    return;
+  }
+
+  try {
+    const { data, error } = await client.auth.getSession();
+    if (error || !data.session) {
+      showSignedOut();
+      return;
+    }
+    showSignedIn(data.session);
+  } catch {
+    showSignedOut("Unable to verify your sign-in. Please try again.");
+  }
+
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT" || !session) {
+      showSignedOut("Your session has ended.");
+    } else {
+      showSignedIn(session);
+    }
+  });
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -170,7 +211,12 @@ form.addEventListener("submit", async (event) => {
   const subject = subjectInput.value;
 
   if (!term) {
-    statusBox.textContent = "Please enter a science term.";
+    statusBox.textContent = "Please enter a science term or question.";
+    return;
+  }
+
+  if (!client) {
+    showSignedOut("The sign-in service is unavailable. Please try again later.");
     return;
   }
 
@@ -182,32 +228,38 @@ form.addEventListener("submit", async (event) => {
   sourcesBox.replaceChildren();
 
   try {
-    const response = await fetch(
-      "/.netlify/functions/science-search",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ term, subject })
-      }
-    );
+    // Refresh the session immediately before calling the protected Netlify function.
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    if (sessionError || !sessionData.session) {
+      showSignedOut("Your session has expired.");
+      return;
+    }
 
-    const data = await response.json();
+    currentSession = sessionData.session;
+    const response = await fetch("/.netlify/functions/science-search", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${currentSession.access_token}`
+      },
+      body: JSON.stringify({ term, subject })
+    });
 
+    const data = await response.json().catch(() => ({}));
     if (!response.ok) {
+      if (response.status === 401) {
+        showSignedOut(data.error || "Your session has expired.");
+        return;
+      }
       throw new Error(data.error || "Science search failed.");
     }
 
-    answerBox.textContent = data.answer ||
-      "No explanation was returned.";
-
-    (data.sources || []).forEach((source) => {
-      if (!source.url) return;
+    answerBox.textContent = data.answer || "No explanation was returned.";
+    (Array.isArray(data.sources) ? data.sources : []).forEach((source) => {
+      if (!source?.url) return;
 
       try {
         const url = new URL(source.url);
-
         if (!["https:", "http:"].includes(url.protocol)) return;
 
         const link = document.createElement("a");
@@ -215,7 +267,6 @@ form.addEventListener("submit", async (event) => {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = source.title || url.hostname;
-
         sourcesBox.appendChild(link);
       } catch {
         // Ignore invalid source URLs.
@@ -223,17 +274,16 @@ form.addEventListener("submit", async (event) => {
     });
 
     resultCard.hidden = false;
-    statusBox.textContent = "Science search completed.";
-
+    statusBox.textContent = "Science search completed and saved to your history.";
   } catch (error) {
-    statusBox.textContent =
-      error.message || "Unable to complete your search.";
+    statusBox.textContent = error.message || "Unable to complete your search.";
   } finally {
-    button.disabled = false;
     button.textContent = "Search Science";
+    button.disabled = !currentSession;
   }
 });
-</script>
 
+initializeAuth();
+</script>
 </body>
 </html>
