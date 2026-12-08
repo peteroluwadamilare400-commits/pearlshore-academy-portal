@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b35">
+  <title>Science Search | Pearlshore Academy</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f6f5;
+      color: #172b29;
+    }
+
+    header {
+      background: #123b35;
+      color: white;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    header h1 { margin: 0 0 8px; }
+
+    main {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 16px;
+    }
+
+    .search-card, .result-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+
+    select, input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    input, select {
+      border: 1px solid #cbd5d3;
+      background: white;
+    }
+
+    button {
+      border: 0;
+      background: #123b35;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #answer {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .sources a {
+      display: block;
+      margin: 10px 0;
+      color: #087c68;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      color: #52635f;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #52635f;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Pearlshore Academy</h1>
+  <p>AI Science Terms Search Engine</p>
+  <p>Explore scientific knowledge with AI</p>
+</header>
+
+<main>
+
+  <section class="search-card">
+    <h2>Search Science Terms</h2>
+
+    <form id="scienceForm">
+
+      <select id="subject">
+        <option value="General Science">General Science</option>
+        <option value="Biology">Biology</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Physics">Physics</option>
+        <option value="Environmental Science">
+          Environmental Science
+        </option>
+      </select>
+
+      <input
+        type="search"
+        id="scienceTerm"
+        placeholder="Enter a scientific term..."
+        maxlength="150"
+        required
+      >
+
+      <button type="submit" id="searchButton">
+        Search Science
+      </button>
+
+      <p class="status" id="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="result-card" id="resultCard" hidden>
+    <h2>Search Results</h2>
+
+    <div id="answer"></div>
+
+    <div class="sources">
+      <h3>References and Sources</h3>
+      <div id="sources"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 - 2027 Pearlshore Academy. All Rights Reserved.
+</footer>
+
+<script>
+"use strict";
+
+const form = document.getElementById("scienceForm");
+const termInput = document.getElementById("scienceTerm");
+const subjectInput = document.getElementById("subject");
+const button = document.getElementById("searchButton");
+const statusBox = document.getElementById("status");
+const resultCard = document.getElementById("resultCard");
+const answerBox = document.getElementById("answer");
+const sourcesBox = document.getElementById("sources");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const term = termInput.value.trim();
+  const subject = subjectInput.value;
+
+  if (!term) {
+    statusBox.textContent = "Please enter a science term.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Searching...";
+  statusBox.textContent = "Finding scientific information...";
+  resultCard.hidden = true;
+  answerBox.textContent = "";
+  sourcesBox.replaceChildren();
+
+  try {
+    const response = await fetch(
+      "/.netlify/functions/science-search",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ term, subject })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Science search failed.");
+    }
+
+    answerBox.textContent = data.answer ||
+      "No explanation was returned.";
+
+    (data.sources || []).forEach((source) => {
+      if (!source.url) return;
+
+      try {
+        const url = new URL(source.url);
+
+        if (!["https:", "http:"].includes(url.protocol)) return;
+
+        const link = document.createElement("a");
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = source.title || url.hostname;
+
+        sourcesBox.appendChild(link);
+      } catch {
+        // Ignore invalid source URLs.
+      }
+    });
+
+    resultCard.hidden = false;
+    statusBox.textContent = "Science search completed.";
+
+  } catch (error) {
+    statusBox.textContent =
+      error.message || "Unable to complete your search.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Search Science";
+  }
+});
+</script>
+
+</body>
+</html>
