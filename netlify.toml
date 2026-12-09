@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/"
+  to = "/practicals/"
+  status = 301
+
+[[redirects]]
+  from = "/api/science-search"
+  to = "/.netlify/functions/science-search"
+  status = 200
