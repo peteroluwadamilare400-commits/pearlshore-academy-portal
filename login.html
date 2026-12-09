@@ -4,39 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign In - Pearlshore Academy</title>
+  <link rel="stylesheet" href="assets/style.css">
   <style>
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f7f5;font:16px Arial,sans-serif;color:#18302c}
-    .card{width:min(100%,430px);background:#fff;padding:32px;border-radius:18px;box-shadow:0 12px 36px #17224a12}
-    label{display:block;font-weight:bold;margin-top:16px}input{box-sizing:border-box;width:100%;margin-top:6px;padding:13px;border:1px solid #cbd1e2;border-radius:8px}button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:9px;background:#123b35;color:#fff;font-weight:bold;cursor:pointer}a{color:#176b5c}#message{min-height:24px}
+    body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f7f5;font:16px Arial,sans-serif;color:#18302c}
+    .auth-shell{width:min(100%,430px)}
+    .auth-logo{display:block;width:82px;height:82px;margin:0 auto 14px;object-fit:contain}
+    .card{width:100%;background:#fff;padding:32px;border-radius:18px;box-shadow:0 12px 36px #17224a12}
+    label{display:block;font-weight:bold;margin-top:16px}input{box-sizing:border-box;width:100%;margin-top:6px;padding:13px;border:1px solid #cbd1e2;border-radius:8px}button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:8px;background:#123b35;color:#fff;font-weight:bold;cursor:pointer}
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Pearlshore Academy</h1>
-    <p>Sign in to your student or administrator account.</p>
-    <form id="loginForm">
-      <label for="email">Email address</label>
-      <input id="email" name="email" type="email" autocomplete="email" required>
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required>
-      <button type="submit">Sign In</button>
-    </form>
-    <p id="message" role="status"></p>
-    <p><a href="practicals/forgot-password.html">Forgot password?</a> · <a href="practicals/admin.html">Administrator page</a></p>
+  <main class="auth-shell">
+    <header aria-label="Pearlshore Academy logo" style="background:transparent;box-shadow:none">
+      <img class="auth-logo" src="assets/1795077136942.jpg" alt="Pearlshore Academy logo">
+    </header>
+    <section class="card">
+      <h1>Pearlshore Academy</h1>
+      <p>Sign in to your student or administrator account.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Sign In</button>
+      </form>
+      <p id="message" role="status"></p>
+      <p><a href="practicals/forgot-password.html">Forgot password?</a> · <a href="practicals/admin.html">Administrator page</a></p>
+    </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase.js"></script>
   <script>
     document.getElementById('loginForm').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const message = document.getElementById('message');
-      if (!window.supabaseClient) { message.textContent = 'Sign-in service is unavailable.'; return; }
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      message.textContent = 'Signing in…';
-      const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) { message.textContent = error.message; return; }
-      window.location.replace('practicals/index.html');
+      event.preventEvent();
     });
   </script>
 </body>
