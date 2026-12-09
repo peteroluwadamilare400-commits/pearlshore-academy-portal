@@ -15,9 +15,7 @@
 </head>
 <body>
   <main class="auth-shell">
-    <header aria-label="Pearlshore Academy logo" style="background:transparent;box-shadow:none">
-      <img class="auth-logo" src="assets/1795077136942.jpg" alt="Pearlshore Academy logo">
-    </header>
+    <header aria-label="Pearlshore Academy logo" style="background:transparent;box-shadow:none"><img class="auth-logo" src="assets/1795077136942.jpg" alt="Pearlshore Academy logo"></header>
     <section class="card">
       <h1>Pearlshore Academy</h1>
       <p>Sign in to your student or administrator account.</p>
@@ -36,7 +34,15 @@
   <script src="js/supabase.js"></script>
   <script>
     document.getElementById('loginForm').addEventListener('submit', async (event) => {
-      event.preventEvent();
+      event.preventDefault();
+      const message = document.getElementById('message');
+      if (!window.supabaseClient) { message.textContent = 'Sign-in service is unavailable.'; return; }
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      message.textContent = 'Signing in…';
+      const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) { message.textContent = error.message; return; }
+      if (data.session) window.location.replace('practicals/index.html');
     });
   </script>
 </body>

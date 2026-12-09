@@ -1,30 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123b35">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123b35">
 <title>Live Science Classroom | Pearlshore Academy</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-:root{--green:#123b35;--green2:#1d6255;--gold:#e9b949;--ink:#18302c;--muted:#63736f;--paper:#f4f7f5}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(120deg,var(--green),var(--green2));color:white;padding:22px 18px}.wrap{max-width:1050px;margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:800;letter-spacing:.04em}.brand-logo{width:58px;height:58px;object-fit:contain}.brand span{display:block;color:#dcebe6;font-size:.72rem;letter-spacing:.15em}.hero{background:#fff;border-radius:16px;padding:clamp(24px,6vw,48px);box-shadow:0 14px 40px #123b351f}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}.card{background:#fff;border:1px solid #d7e1de;border-radius:14px;padding:20px}.btn{display:inline-flex;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:800}.primary{background:#123b35;color:#fff}.secondary{background:#e8efeb;color:#123b35}.notice{margin:20px 0;padding:16px;background:#fff;border-left:5px solid var(--gold)}footer{text-align:center;padding:22px;color:var(--muted)}nav a{color:white;margin-left:12px}
+:root{--green:#123b35;--green2:#1d6255;--gold:#e9b949;--ink:#18302c;--muted:#63736f;--paper:#f4f7f5}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}header{background:linear-gradient(120deg,var(--green),var(--green2));color:white;padding:22px 18px}.wrap{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:800}.brand-logo{width:58px;height:58px;object-fit:contain}.brand span{display:block;color:#dcebe6;font-size:.72rem}.hero{background:#fff;border-radius:16px;padding:clamp(24px,6vw,48px);box-shadow:0 14px 40px #123b351f}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}.card{background:#fff;border:1px solid #d7e1de;border-radius:14px;padding:20px}.btn{display:inline-flex;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:800}.primary{background:#123b35;color:#fff}.secondary{background:#e8efeb;color:#123b35}.notice{margin:20px 0;padding:16px;background:#fff;border-left:5px solid var(--gold)}footer{text-align:center;padding:22px;color:var(--muted)}nav a{color:white;margin-left:12px}
 </style>
 </head>
 <body>
-<header><div class="wrap top">
-  <div class="brand"><img class="brand-logo" src="../assets/1795077136942.jpg" alt="Pearlshore Academy logo"><div>PEARLSHORE ACADEMY<span>LEARN • EXPLORE • EXCEL</span></div></div>
-  <nav><a href="/practicals/index.html">Student Dashboard</a><a href="/biology-practicals.html">Science Practicals</a></nav>
-</div></header>
+<header><div class="wrap top"><div class="brand"><img class="brand-logo" src="../assets/1795077136942.jpg" alt="Pearlshore Academy logo"><div>PEARLSHORE ACADEMY<span>LEARN • EXPLORE • EXCEL</span></div></div><nav><a href="/practicals/index.html">Student Dashboard</a><a href="/biology-practicals.html">Science Practicals</a></nav></div></header>
 <main class="wrap">
   <section id="authMessage"><strong>Sign-in required</strong><p>Please sign in to your Pearlshore Academy account to access this page.</p><a class="btn primary" href="/login.html">Go to Login</a></section>
-  <section id="pageContent">
-    <div class="hero"><div>PEARLSHORE ACADEMY • SCIENCE DEPARTMENT</div><h1>Live Science Classroom</h1><p>A learning space for guided science lessons, practical demonstrations, class discussions and revision activities.</p><div id="accountStatus">Checking your account…</div></div>
+  <section id="pageContent" hidden>
+    <div class="hero"><div>PEARLSHORE ACADEMY • SCIENCE DEPARTMENT</div><h1>Live Science Classroom</h1><p>A learning space for guided science lessons, practical demonstrations, class discussions and revision activities.</p><div id="accountStatus">Checking your account…</div><div style="margin-top:20px"><a class="btn primary" id="joinLiveLink" href="https://zoom.us/j/4722359643" target="_blank" rel="noopener noreferrer">Join Live Classroom</a> <a class="btn secondary" href="/biology-practicals.html">Open Science Practicals</a> <a class="btn secondary" href="/practicals/index.html">Back to Dashboard</a> <button class="btn secondary" id="signOutBtn" type="button">Sign Out</button></div></div>
+    <div class="grid"><article class="card"><h2>Live Lessons</h2><p>Use the lesson link or joining instructions shared by your teacher.</p></article><article class="card"><h2>Practical Demonstrations</h2><p>Review practical activities and follow your teacher’s instructions.</p></article><article class="card"><h2>Questions &amp; Discussion</h2><p>Prepare your questions and keep your science notes ready.</p></article></div>
   </section>
 </main>
 <footer>© <span id="year"></span> Pearlshore Academy. All rights reserved.</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script>
+(() => {
+  const authMessage=document.getElementById('authMessage');const pageContent=document.getElementById('pageContent');const accountStatus=document.getElementById('accountStatus');document.getElementById('year').textContent=new Date().getFullYear();
+  const client=window.supabaseClient;if(!client){authMessage.style.display='block';return;}async function checkSession(){const {data,error}=await client.auth.getSession();if(error||!data.session){authMessage.hidden=false;pageContent.hidden=true;return;}authMessage.hidden=true;pageContent.hidden=false;const user=data.session.user;accountStatus.textContent='Signed in as '+(user.email||'Pearlshore Academy user')+'.';}
+  document.getElementById('signOutBtn').addEventListener('click',async()=>{await client.auth.signOut();window.location.replace('/login.html');});checkSession();client.auth.onAuthStateChange(()=>checkSession());
+})();
+</script>
 </body>
 </html>
