@@ -1,6 +1,6 @@
 # Pearlshore Academy Portal
 
-A static educational portal for Pearlshore Academy students and administrators. It provides account sign-in, student and administrator pages, password recovery, science practical resources, a live classroom page, and an AI-assisted science search feature.
+A static educational portal for Pearlshore Academy students and administrators. It provides account sign-in, student and administrator pages, password recovery, science practical resources, a live science classroom, and an AI-assisted Science Search feature.
 
 ## Technology
 
@@ -46,7 +46,7 @@ The root-level `admin.html`, `live.html`, `forgot-password.html`, and `reset-pas
 
 ## Pages and functionality
 
-- `index.html` — portal landing page (Netlify's `/` route redirects to `/practicals/` as configured in `netlify.toml`).
+- `index.html` — fallback landing page (Netlify's `/` route redirects to `/login.html` as configured in `netlify.toml`).
 - `login.html` — student and administrator sign-in, with links to password recovery and the administrator page.
 - `practicals/index.html` — student dashboard and profile information.
 - `practicals/admin.html` — administrator page; `js/admin.js` checks the signed-in user's administrator role through the `is_academy_admin()` Supabase RPC.
@@ -81,9 +81,10 @@ This is a static site; there is no frontend build command. `netlify.toml` sets:
 
 - **Publish directory:** `.`
 - **Functions directory:** `netlify/functions`
+- **Root route:** `/` redirects to `/login.html` with a `302` status
 - **Production branch:** `main` (select this when connecting the repository in Netlify)
 
-Connect the GitHub repository to Netlify and deploy. Add the Science Search environment variables above in the Netlify site settings if that feature is enabled. After publishing, verify sign-in, password recovery, protected pages, live classroom access, and Science Search. The repository's [`REDEPLOYMENT-CHECKLIST.md`](REDEPLOYMENT-CHECKLIST.md) provides a fuller release checklist.
+Connect the GitHub repository to Netlify and deploy. Add the Science Search environment variables above in the Netlify site settings if that feature is enabled. After publishing, verify sign-in, password recovery, student dashboard access, administrator access, and Science Search.
 
 ## Local preview
 
@@ -93,4 +94,4 @@ Because the project has no package manifest or build step, serve the repository 
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. Netlify Functions and the Science Search API require Netlify's runtime and configured environment variables; test those on a Netlify deploy or with the Netlify CLI.
+Then open `http://localhost:8000`. Netlify Functions and the Science Search API require Netlify's runtime and configured environment variables; test those on a Netlify deploy or with the Netlify CLI if you need to exercise the serverless features locally.
