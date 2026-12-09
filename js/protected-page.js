@@ -7,12 +7,12 @@
     async requireSession(options = {}) {
       const authMessage = document.getElementById(options.authMessageId || "authMessage");
       const protectedContent = document.getElementById(options.protectedContentId || "pageContent");
-      const accountStatus = document.getElementById(options.accountStatusId);
-      const loginUrl = options.loginUrl || "/login.html";
+      const accountStatus = document.getElementById(options.accountStatusId || "accountStatus");
 
       if (!client) {
         if (authMessage) authMessage.hidden = false;
         if (protectedContent) protectedContent.hidden = true;
+        if (accountStatus) accountStatus.textContent = "Sign-in service is unavailable.";
         return false;
       }
 
@@ -26,7 +26,7 @@
 
       if (authMessage) authMessage.hidden = true;
       if (protectedContent) protectedContent.hidden = false;
-      if (accountStatus) accountStatus.textContent = data.session.user.email || "Signed in";
+      if (accountStatus) accountStatus.textContent = `Signed in as ${data.session.user.email || "Pearlshore Academy user"}.`;
       return true;
     },
 
@@ -40,4 +40,14 @@
       });
     }
   };
+
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  if (document.getElementById("authMessage") && document.getElementById("pageContent")) {
+    const updatePage = () => window.PearlshoreProtectedPage.requireSession();
+    updatePage();
+    if (client) client.auth.onAuthStateChange(updatePage);
+    window.PearlshoreProtectedPage.bindSignOut("signOutBtn");
+  }
 })();

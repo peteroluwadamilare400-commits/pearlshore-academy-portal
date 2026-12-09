@@ -8,7 +8,6 @@
   if (!forgotForm || !message) return;
 
   forgotForm.addEventListener("submit", async (event) => {
-    event.preventEvent?.();
     event.preventDefault();
 
     const email = document.getElementById("email")?.value.trim();
