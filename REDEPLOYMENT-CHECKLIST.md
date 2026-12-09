@@ -38,7 +38,8 @@ Use this checklist for every deployment or redeployment.
 - [ ] Build command is empty for this static site.
 - [ ] Publish directory is `.`.
 - [ ] Functions directory is `netlify/functions`.
-- [ ] Required server-side environment variables are configured.
+- [ ] `OPENAI_API_KEY` is configured server-side if Science Search is enabled.
+- [ ] Optional model, Supabase project, and custom-origin overrides are set only when needed.
 - [ ] No secret values are stored in public repository files.
 - [ ] Deployment logs contain no missing-file or function errors.
 - [ ] Production deployment status is Published.

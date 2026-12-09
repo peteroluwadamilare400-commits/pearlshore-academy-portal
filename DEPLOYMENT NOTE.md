@@ -62,13 +62,13 @@ The browser may use only the publishable/anonymous Supabase key. Never place a S
 
 ## 5. Netlify environment variables
 
-If Science Search is enabled, configure these server-side variables in Netlify:
+Science Search requires only one Netlify environment variable:
 
-- `OPENAI_API_KEY`
-- `OPENAI_MODEL`
-- `SUPABASE_URL`
-- `SUPABASE_PUBLISHABLE_KEY`, or `SUPABASE_ANON_KEY`
-- `APP_ORIGIN` — optional
+- `OPENAI_API_KEY` — secret OpenAI API key, available only to the server-side function.
+
+The function defaults to model `gpt-4.1-mini` and to the public Supabase project URL/publishable key already used by `js/supabase.js`. Optional overrides are `OPENAI_MODEL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, or `SUPABASE_ANON_KEY`. Never use a Supabase service-role/secret key for this function.
+
+Netlify provides `URL` and `DEPLOY_PRIME_URL` for allowed-origin checks. Set `APP_ORIGIN` only when Science Search must accept an additional custom domain or origin.
 
 Do not add the OpenAI key or Supabase secret key to HTML or JavaScript served to the browser.
 
