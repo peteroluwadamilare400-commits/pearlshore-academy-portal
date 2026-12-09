@@ -1,0 +1,1 @@
+<script src="../js/forgot-password.js"></script>
