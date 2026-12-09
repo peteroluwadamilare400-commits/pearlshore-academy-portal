@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" role="img" aria-labelledby="title description">
+  <title id="title">Pearlshore Academy crest</title>
+  <desc id="description">Pearlshore Academy shield crest with shell, stars, ribbon, and motto.</desc>
+
+  <g transform="translate(20 8)">
+    <!-- Stars -->
+    <g fill="#ef1f35">
+      <path d="M55 58l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>
+      <path d="M225 58l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>
+    </g>
+
+    <!-- Shield -->
+    <path d="M140 24c38 0 71 10 96 25v138c0 62-38 104-96 126-58-22-96-64-96-126V49c25-15 58-25 96-25z" fill="#071b53" stroke="#fff" stroke-width="10"/>
+    <path d="M140 44c31 0 58 8 76 18v119c0 48-27 82-76 103-49-21-76-55-76-103V62c18-10 45-18 76-18z" fill="#121f68" stroke="#e7edf5" stroke-width="3"/>
+
+    <!-- Shell center -->
+    <g transform="translate(140 166)">
+      <circle r="19" fill="#fdfdfd"/>
+      <circle r="7" fill="#071b53"/>
+      <g fill="#fff" stroke="#071b53" stroke-width="2">
+        <path d="M-7-18C-23-56-12-70 0-29z"/>
+        <path d="M-12-14C-41-44-35-61-12-25z"/>
+        <path d="M-17-6C-57-24-56-43-26-17z"/>
+        <path d="M-18 3C-61 0-67-17-29-7z"/>
+        <path d="M-15 13C-52 27-61 12-26 5z"/>
+        <path d="M7-18C23-56 12-70 0-29z"/>
+        <path d="M12-14C41-44 35-61 12-25z"/>
+        <path d="M17-6C57-24 56-43 26-17z"/>
+        <path d="M18 3C61 0 67-17 29-7z"/>
+        <path d="M15 13C52 27 61 12 26 5z"/>
+      </g>
+      <path d="M-46 17c12 6 27 8 46 8s34-2 46-8c-4 26-22 43-46 43S-42 43-46 17z" fill="#fff" stroke="#071b53" stroke-width="4"/>
+    </g>
+
+    <!-- Red banner -->
+    <path d="M20 236l120-25 120 25-18 49H38z" fill="#ef1f35" stroke="#fff" stroke-width="5"/>
+    <text x="140" y="270" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="900">Pearlshore</text>
+
+    <!-- Navy ribbon -->
+    <path d="M38 280h204l-18 43H56z" fill="#071b53" stroke="#fff" stroke-width="5"/>
+    <text x="140" y="314" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="900">Academy</text>
+
+    <!-- Motto -->
+    <text x="140" y="342" text-anchor="middle" fill="#071b53" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="1">CRADLE OF GEM</text>
+  </g>
+</svg>
