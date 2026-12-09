@@ -4,8 +4,8 @@
 
 [[redirects]]
   from = "/"
-  to = "/practicals/"
-  status = 301
+  to = "/login.html"
+  status = 302
 
 [[redirects]]
   from = "/api/science-search"
