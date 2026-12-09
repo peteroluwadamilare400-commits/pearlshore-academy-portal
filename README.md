@@ -19,7 +19,11 @@ A static educational portal for Pearlshore Academy students and administrators. 
 │   ├── admin.js
 │   ├── auth.js
 │   ├── dashboard.js
+│   ├── forgot-password.js
+│   ├── login.js
 │   ├── protect-practicals.js
+│   ├── protected-page.js
+│   ├── reset-password.js
 │   └── supabase.js
 ├── netlify/
 │   └── functions/
@@ -47,12 +51,12 @@ The root-level `admin.html`, `live.html`, `forgot-password.html`, and `reset-pas
 ## Pages and functionality
 
 - `index.html` — fallback landing page (Netlify's `/` route redirects to `/login.html` as configured in `netlify.toml`).
-- `login.html` — student and administrator sign-in, with links to password recovery and the administrator page.
+- `login.html` — student and administrator sign-in, with links to password recovery and the administrator page. It loads the shared `js/login.js` module.
 - `practicals/index.html` — student dashboard and profile information.
 - `practicals/admin.html` — administrator page; `js/admin.js` checks the signed-in user's administrator role through the `is_academy_admin()` Supabase RPC.
-- `practicals/forgot-password.html` and `practicals/reset-password.html` — Supabase password recovery and reset flow.
+- `practicals/forgot-password.html` and `practicals/reset-password.html` — Supabase password recovery and reset flow, using `js/forgot-password.js` and `js/reset-password.js`.
 - `biology-practicals.html` — authenticated science-practicals entry page.
-- `practicals/live.html` — authenticated live science classroom page.
+- `practicals/live.html` — authenticated live science classroom page, using the shared `js/protected-page.js` module.
 - `practicals/science.html` — authenticated AI-assisted science search interface. It sends the question and subject to the Netlify Function and displays the returned answer and source links.
 
 ## Science Search function
