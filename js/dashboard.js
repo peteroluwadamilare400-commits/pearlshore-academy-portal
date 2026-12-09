@@ -7,6 +7,7 @@
   const emailEl = $("studentEmail");
   const classEl = $("studentClass");
   const messageEl = $("dashboardMessage");
+  const contentEl = $("dashboardContent");
   const logoutBtn = $("logoutBtn");
 
   function message(text) {
@@ -19,7 +20,7 @@
       return;
     }
 
-    message("Loading student dashboard...");
+    message("Verifying your sign-in…");
 
     try {
       const { data: { user }, error: authError } = await client.auth.getUser();
@@ -29,6 +30,9 @@
         window.location.replace("../login.html");
         return;
       }
+
+      if (contentEl) contentEl.hidden = false;
+      message("Loading your student profile…");
 
       const { data: profile, error } = await client
         .from("academy_student_profiles")
@@ -64,11 +68,6 @@
       }
       window.location.replace("../login.html");
     });
-  }
-
-  const zoom = $("zoomClassroomBtn");
-  if (zoom) {
-    zoom.href = "/practicals/live.html";
   }
 
   loadDashboard();
