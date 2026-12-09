@@ -1,109 +1,124 @@
-PEARLSHORE ACADEMY
+# PEARLSHORE ACADEMY — DEPLOYMENT NOTE
 
-DEPLOYMENT NOTE
+**Project:** Pearlshore Academy Intermediate Science Portal  
+**Application type:** Static educational web application with Supabase and Netlify Functions  
+**Frontend hosting:** Netlify  
+**Source repository:** `peteroluwadamilare400-commits/pearlshore-academy-portal`  
+**Deployment branch:** `main`  
+**Updated:** 2026-12-09
 
-Project: Pearlshore Academy Intermediate Science Portal
-Application Type: Full-Stack Dynamic Web Application
-Frontend Hosting: Netlify
-Source Code Repository: GitHub
-Backend Services: Supabase
-Deployment Branch: main
+## 1. Project overview
 
-1. PROJECT OVERVIEW
+Pearlshore Academy provides student and administrator access, password recovery, science practical resources, a live classroom page, and AI-assisted science search.
 
-Pearlshore Academy is a dynamic educational web application designed to provide students and administrators with secure access to science practical resources and online learning facilities.
+The application uses:
 
-The application integrates:
+- HTML5, CSS, and browser JavaScript
+- Supabase Authentication and PostgreSQL with Row-Level Security
+- Netlify static hosting and serverless Functions
+- The OpenAI Responses API for Science Search
 
-- HTML5, CSS3 and JavaScript.
-- Supabase Authentication.
-- Student and Administrator access roles.
-- Password recovery and reset functionality.
-- Protected practicals pages.
-- Administrator dashboard.
-- Live classroom access.
+## 2. Repository structure
 
-2. DEPLOYMENT STRUCTURE
+The repository should include:
 
-The GitHub repository contains the following principal directories and files:
+- `index.html` — public landing page
+- `login.html` — student and administrator sign-in
+- `biology-practicals.html` — protected science-practicals entry page
+- `practicals/` — dashboard, administrator, password, live-classroom, and science-search pages
+- `js/` — Supabase and page-specific JavaScript
+- `assets/` — reusable styling assets
+- `netlify/functions/science-search.mjs` — Science Search serverless function
+- `supabase/schema.sql` — database, roles, triggers, and RLS policies
+- `netlify.toml` — Netlify publish and redirect settings
+- `README.md` and setup documentation
 
-Root directory
+Do not deploy a repository containing secrets or private keys.
 
-- netlify.toml
-- README.md
-- Project configuration files.
+## 3. Netlify configuration
 
-assets/
+Configure the Netlify site as follows:
 
-- style.css
+- **Repository:** `peteroluwadamilare400-commits/pearlshore-academy-portal`
+- **Branch:** `main`
+- **Base directory:** leave empty unless the project is moved into a subdirectory
+- **Build command:** leave empty
+- **Publish directory:** `.`
+- **Functions directory:** `netlify/functions`
 
-js/
+`netlify.toml` should publish the repository root and expose the Science Search function.
 
-- admin.js
-- auth.js
-- dashboard.js
+## 4. Supabase setup
 
-practicals/
+Before deployment:
 
-- admin.html
-- forgot-password.html
-- index.html
-- live.html
-- reset-password.html
+1. Apply `supabase/schema.sql` in the Supabase SQL Editor.
+2. Verify required tables and RLS policies exist.
+3. Confirm administrator role assignments.
+4. Configure the authentication redirect URLs.
+5. Add the deployed Netlify URL and `/practicals/reset-password.html` to Supabase URL settings.
 
-Supabase configuration
+The browser may use only the publishable/anonymous Supabase key. Never place a Supabase `service_role` or secret key in repository or browser code.
 
-- Supabase client configuration and required JavaScript imports must remain consistent with their referenced locations.
+## 5. Netlify environment variables
 
-3. DEPLOYMENT PROCEDURE
+If Science Search is enabled, configure these server-side variables in Netlify:
 
-1. Open the Pearlshore Academy GitHub repository.
-2. Confirm that the latest approved files are committed to the main branch.
-3. Open the connected Netlify project.
-4. Confirm the correct GitHub repository and main branch.
-5. Verify the build and publishing settings.
-6. Confirm that netlify.toml is present in the repository root.
-7. Trigger deployment through Netlify.
-8. Wait for the deployment status to show Published.
-9. Open the deployed website and test its functionality.
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL`
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY`, or `SUPABASE_ANON_KEY`
+- `APP_ORIGIN` — optional
 
-4. SUPABASE CONFIGURATION
+Do not add the OpenAI key or Supabase secret key to HTML or JavaScript served to the browser.
 
-Confirm the following before deployment:
+## 6. Pre-deployment verification
 
-- Supabase project URL is correct.
-- Supabase publishable/anonymous client key is correctly configured.
-- Student email authentication is enabled.
-- Administrator access is properly restricted.
-- Database tables and Row Level Security (RLS) policies are active.
-- Authentication redirect URLs include the correct Netlify website addresses.
-- Password recovery redirects to the correct reset-password.html page.
+- All approved changes are committed to `main`.
+- Required HTML, JavaScript, CSS, Supabase, and Netlify files exist.
+- There are no missing login or protected-page links.
+- `netlify.toml` has the correct publish and functions directories.
+- No secrets or credentials are committed.
+- Supabase database policies are active and administrator access is restricted.
+- Authentication, password recovery, and the live-classroom links are configured.
 
-Never expose a Supabase service-role key in frontend JavaScript.
+## 7. Deployment procedure
 
-5. POST-DEPLOYMENT VERIFICATION
+1. Push the approved changes to `main`.
+2. Open the connected Netlify site.
+3. Confirm that GitHub, `main`, and the publish settings are correct.
+4. Deploy or trigger a deploy.
+5. Review the deployment log for missing files or function errors.
+6. Open the published site and test the complete student and administrator flows.
 
-Test the following:
+## 8. Post-deployment verification
 
-- Website homepage loads successfully.
-- Student login works.
-- Administrator login works.
-- Invalid login attempts are rejected.
-- Forgot-password functionality works.
-- Password reset works.
-- Protected practicals pages require authentication.
-- Administrator dashboard access is restricted.
-- Live classroom link opens correctly.
-- CSS and JavaScript files load without errors.
+Test:
 
-6. DEPLOYMENT POLICY
+- `/` and `/login.html`
+- `/biology-practicals.html`
+- `/practicals/index.html`
+- `/practicals/admin.html`
+- Forgot-password and reset-password flows
+- `/practicals/live.html`
+- `/practicals/science.html` and Science Search
+- Sign-out behavior and protected-page access
+- Browser console and network requests
 
-All approved website modifications must first be committed to GitHub.
+Deployment is complete only after the principal pages load and authentication restrictions work correctly.
 
-Netlify should deploy the latest approved version from the main branch.
+## 9. Security policy
 
-Do not remove essential authentication files, Supabase configuration, redirect settings or protected-page scripts without verifying their dependencies.
+- Use RLS and server-side verification for protected data.
+- Do not rely on hidden pages or browser JavaScript to enforce authorization.
+- Never expose a Supabase service-role key.
+- Review changed RLS policies before production deployment.
+- Keep the Netlify Function environment variables private.
 
-Project Status: Maintainable, version-controlled and ready for controlled deployment.
+## 10. Deployment status
 
-Prepared for: Pearlshore Academy
+**Status:** Pending verification  
+**Deploy branch:** `main`  
+**Verified by:** __________________  
+**Date:** __________________  
+**Remarks:** __________________

@@ -1,90 +1,100 @@
-PEARLSHORE ACADEMY
+# PEARLSHORE ACADEMY — REDEPLOYMENT CHECKLIST
 
-REDEPLOYMENT CHECKLIST
+Use this checklist for every deployment or redeployment.
 
-Purpose: To ensure safe and successful redeployment whenever the website is updated.
+## A. GitHub verification
 
-A. GITHUB VERIFICATION
+- [ ] All approved changes are committed to `main`.
+- [ ] The latest commit is correct.
+- [ ] `README.md` exists and is accurate.
+- [ ] `login.html` exists.
+- [ ] `biology-practicals.html` exists.
+- [ ] `netlify.toml` exists at the repository root.
+- [ ] `practicals/` contains the required portal pages.
+- [ ] `js/` contains the required scripts.
+- [ ] `netlify/functions/science-search.mjs` exists, if Science Search is enabled.
+- [ ] `supabase/schema.sql` is present and current.
+- [ ] Duplicate, obsolete, and generated files have been reviewed.
+- [ ] No broken paths are referenced by the HTML files.
 
-- [ ] Confirm all updated files are in the main branch.
-- [ ] Confirm the latest commits are saved.
-- [ ] Verify that README.md is present at the root.
-- [ ] Verify that netlify.toml is present at the root.
-- [ ] Confirm the practicals directory is intact.
-- [ ] Confirm all JavaScript files are present.
-- [ ] Confirm assets/style.css is available.
-- [ ] Check that there are no duplicate or obsolete files.
-- [ ] Verify all JavaScript import paths.
+## B. Supabase verification
 
-B. SUPABASE VERIFICATION
+- [ ] The current Supabase project URL is configured.
+- [ ] The browser publishable key is used, not a secret key.
+- [ ] Required database tables exist.
+- [ ] Row-Level Security policies are enabled.
+- [ ] Student profiles are created correctly.
+- [ ] Administrator privileges are assigned and restricted.
+- [ ] Email sign-in is enabled.
+- [ ] The deployed Netlify URL is allowed.
+- [ ] `/practicals/reset-password.html` is an allowed redirect URL.
+- [ ] Password recovery works.
+- [ ] No service-role or secret key is committed.
 
-- [ ] Confirm Supabase project URL.
-- [ ] Confirm the correct public client key.
-- [ ] Verify email authentication.
-- [ ] Verify student account access.
-- [ ] Verify administrator authorization.
-- [ ] Confirm database and RLS policies.
-- [ ] Check authentication redirect URLs.
-- [ ] Confirm password recovery configuration.
-- [ ] Verify reset-password.html is maintained at /practicals/reset-password.html.
+## C. Netlify verification
 
-C. NETLIFY VERIFICATION
+- [ ] The GitHub repository is connected to the Netlify site.
+- [ ] Branch is set to `main`.
+- [ ] Build command is empty for this static site.
+- [ ] Publish directory is `.`.
+- [ ] Functions directory is `netlify/functions`.
+- [ ] Required server-side environment variables are configured.
+- [ ] No secret values are stored in public repository files.
+- [ ] Deployment logs contain no missing-file or function errors.
+- [ ] Production deployment status is Published.
 
-- [ ] Confirm GitHub repository connection.
-- [ ] Confirm main branch is selected.
-- [ ] Verify publishing directory and build settings.
-- [ ] Verify netlify.toml configuration.
-- [ ] Check deployment logs for errors.
-- [ ] Trigger a new deployment.
-- [ ] Confirm deployment status is Published.
+## D. Page and navigation verification
 
-D. WEBSITE FUNCTIONALITY TEST
+- [ ] `/` loads correctly.
+- [ ] `/login.html` loads and submits sign-in successfully.
+- [ ] `/biology-practicals.html` loads and checks authentication.
+- [ ] `/practicals/index.html` loads for signed-in students.
+- [ ] `/practicals/admin.html` rejects non-administrators.
+- [ ] `/practicals/forgot-password.html` sends a recovery request.
+- [ ] `/practicals/reset-password.html` updates a password.
+- [ ] `/practicals/live.html` loads for signed-in users.
+- [ ] `/practicals/science.html` loads and calls the Science Search function.
+- [ ] Sign-out links redirect correctly.
+- [ ] No navigation links return 404 responses.
 
-- [ ] Homepage loads successfully.
-- [ ] Student login works.
-- [ ] Administrator login works.
-- [ ] Logout works correctly.
-- [ ] Forgot-password page loads.
-- [ ] Password reset works.
-- [ ] Protected practicals pages reject unauthenticated access.
-- [ ] Administrator dashboard is protected.
-- [ ] Live classroom button works.
-- [ ] Website styling displays correctly.
-- [ ] No broken JavaScript or CSS references.
-- [ ] No unexpected browser console errors.
+## E. Functionality verification
 
-E. SECURITY VERIFICATION
+- [ ] Student sign-in works.
+- [ ] Student profile loads correctly.
+- [ ] Administrator sign-in works.
+- [ ] Invalid sign-in attempts are rejected.
+- [ ] Signed-out users cannot access protected pages.
+- [ ] Live classroom link opens correctly.
+- [ ] Science Search validates sign-in and subject input.
+- [ ] Science Search saves results only for the authenticated user.
+- [ ] CSS and JavaScript load without errors.
+- [ ] Browser console shows no unexpected application errors.
 
-- [ ] No Supabase service-role key exposed.
-- [ ] Administrator privileges are enforced server-side through database policies.
-- [ ] Student accounts cannot access administrator functions.
-- [ ] Protected data is secured by RLS.
-- [ ] Authentication sessions are handled correctly.
+## F. Security verification
+
+- [ ] Protected data is enforced by Supabase RLS.
+- [ ] Student accounts cannot perform administrator operations.
+- [ ] Administrator authorization is verified through the server or RPC.
+- [ ] API keys in browser code are publishable keys only.
+- [ ] OpenAI credentials exist only in server-side environment variables.
 - [ ] Password recovery redirects are restricted to approved URLs.
+- [ ] Authentication sessions are handled correctly.
+- [ ] The repository contains no `.env` files or exported secrets.
 
-F. FINAL DEPLOYMENT APPROVAL
+## G. Final approval
 
 - [ ] GitHub verification completed.
 - [ ] Supabase verification completed.
-- [ ] Netlify deployment completed.
-- [ ] Website functionality tested.
+- [ ] Netlify configuration verified.
+- [ ] Page and navigation tests completed.
 - [ ] Security checks completed.
-- [ ] Final deployment approved.
+- [ ] Deployment approved.
 
-REDEPLOYMENT STATUS: __________________
+**Redeployment status:** __________________  
+**Date:** __________________  
+**Verified by:** __________________  
+**Remarks:** __________________
 
-DATE: __________________
+## Deployment rule
 
-VERIFIED BY: __________________
-
-REMARKS: __________________
-
----
-
-IMPORTANT
-
-Never overwrite a working deployment without first checking the updated files and their dependencies.
-
-Always verify the new deployment before considering the redeployment complete.
-
-PEARLSHORE ACADEMY — INTERMEDIATE SCIENCE PORTAL
+Do not overwrite a working deployment without checking the updated files and their dependencies. Only mark redeployment complete after testing the production site.
