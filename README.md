@@ -1,6 +1,6 @@
 # Pearlshore Academy Portal
 
-A static educational portal for Pearlshore Academy students and administrators. It provides account sign-in, student and administrator pages, password recovery, science practical resources, a live classroom page, and an AI-assisted science search feature.
+A Full stack dynamic web educational portal for Pearlshore Academy students and administrators. It provides account sign-in, student and administrator pages, password recovery, science practical resources, a live classroom page, and an AI-assisted science search feature.
 
 ## Technology
 
