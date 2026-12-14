@@ -20,7 +20,7 @@
         const redirectTo = location.protocol === "file:"
           ? undefined
           : new URL("reset-password.html", window.location.href).href;
-        const { error } = await client.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : undefined);
+        const { error } = await client.auth.resetPasswordForEmail(email, redirectTo ? redirectTo: `${window.location.origin}/practicals/reset-password.html`
         if (error) throw error;
         say("Password reset link sent. Check your inbox for the newest email from Pearlshore Academy.", "success");
       } catch (err) { say("Could not send reset link: " + (err?.message || "Please try again."), "error"); }
