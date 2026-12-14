@@ -1,19 +1,26 @@
-(async () => {
-  const client = window.supabaseClient;
-  if (!client) {
-    location.replace("/login.html?error=config");
-    return;
+(() => {
+  "use strict";
+
+  const isAppleDevice = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || "");
+
+  function blockDeveloperShortcuts(event) {
+    const key = (event.key || "").toLowerCase();
+    const primary = isAppleDevice ? event.metaKey : event.ctrlKey;
+    const primaryAndShift = primary && event.shiftKey;
+
+    const blocked =
+      key === "f12" ||
+      (primaryAndShift && ["i", "j", "c"].includes(key)) ||
+      (primary && ["u", "s"].includes(key));
+
+    if (!blocked) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === "function") {
+      event.stopImmediatePropagation();
+    }
   }
-  const {
-    data: { session },
-    error,
-  } = await client.auth.getSession();
-  if (error || !session) {
-    location.replace(
-      "/login.html?next=" +
-        encodeURIComponent(location.pathname + location.search)
-    );
-    return;
-  }
-  // Session exists; the page can be viewed.
+
+  document.addEventListener("keydown", blockDeveloperShortcuts, true);
 })();
