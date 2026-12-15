@@ -48,7 +48,214 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:10px 0 14px;color:var
   </section>
 </main>
 <footer>© <span id="year"></span> Pearlshore Academy. All rights reserved.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/live.js" defer></script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b35">
+
+  <title>Live Classroom | Pearlshore Academy</title>
+
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f3f7f5;
+      font-family: Arial, sans-serif;
+      color: #263238;
+    }
+
+    .live-header {
+      background: #123b35;
+      color: #fff;
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    .live-header h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .live-header p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .live-container {
+      width: 92%;
+      max-width: 1050px;
+      margin: 30px auto;
+    }
+
+    .live-intro {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    }
+
+    .live-intro h2 {
+      color: #123b35;
+      margin-top: 0;
+    }
+
+    .live-intro p {
+      line-height: 1.7;
+      color: #64748b;
+    }
+
+    #liveMessage {
+      text-align: center;
+      padding: 15px;
+      color: #123b35;
+      font-weight: 600;
+    }
+
+    #liveClasses {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 1fr)
+      );
+      gap: 20px;
+    }
+
+    .live-class-card {
+      background: #fff;
+      padding: 23px;
+      border-radius: 12px;
+      border-top: 4px solid #123b35;
+      box-shadow: 0 4px 15px rgba(0,0,0,.07);
+    }
+
+    .live-class-card h3 {
+      color: #123b35;
+      margin-top: 0;
+    }
+
+    .live-class-card p {
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .live-status {
+      font-weight: bold;
+      color: #176b45;
+    }
+
+    .join-live-button {
+      display: block;
+      background: #123b35;
+      color: #fff;
+      padding: 14px;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    .join-live-button:hover {
+      background: #1c584e;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin: 30px 0;
+      color: #123b35;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #123b35;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    @media(max-width: 600px) {
+      .live-header h1 {
+        font-size: 23px;
+      }
+
+      .live-container {
+        width: 94%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="live-header">
+    <h1>Pearlshore Academy</h1>
+    <p>Virtual Learning and Live Classroom</p>
+  </header>
+
+  <main class="live-container">
+
+    <section class="live-intro">
+      <h2>Welcome to Live Classroom</h2>
+
+      <p>
+        Access your scheduled online lessons, participate
+        in virtual learning sessions and connect with your
+        teachers through Pearlshore Academy.
+      </p>
+
+      <p>
+        Your scheduled classes will appear below.
+        Select the meeting link when your teacher's
+        classroom is available.
+      </p>
+    </section>
+
+    <div
+      id="liveMessage"
+      role="status"
+      aria-live="polite">
+      Loading live classes...
+    </div>
+
+    <section
+      id="liveClasses"
+      aria-label="Scheduled live classes">
+    </section>
+
+    <a href="index.html" class="back-link">
+      &larr; Back to Dashboard
+    </a>
+
+  </main>
+
+  <footer>
+    &copy; 2026 - 2027 Pearlshore Academy. All Rights Reserved.
+  </footer>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Existing Supabase configuration -->
+  <script src="../js/supabase.js"></script>
+
+  <!-- Live classroom functionality -->
+  <script src="../js/live.js"></script>
+
+</body>
+</html>
+
 </body>
 </html>
