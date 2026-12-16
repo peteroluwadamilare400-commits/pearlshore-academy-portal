@@ -1,0 +1,25 @@
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/"
+  to = "/practicals/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/api/science-search"
+  to = "/.netlify/functions/science-search"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Cache-Control = "no-store"
