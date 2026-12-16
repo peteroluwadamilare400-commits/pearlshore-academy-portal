@@ -490,3 +490,10 @@ body.dark-mode {
     min-height: 44px;
   }
 }
+.school-logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+}
