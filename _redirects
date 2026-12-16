@@ -1,0 +1,9 @@
+
+# Redirect the website root to the practicals portal
+/  /practicals/  301!
+
+# OpenAlex Science Search Netlify Function
+/api/science-search  /.netlify/functions/science-search  200!
+
+# Keep practicals routes working
+/practicals  /practicals/  301
