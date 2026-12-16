@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <title>Live Science Classroom | Pearlshore Academy</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root{--green:#123b35;--green2:#1d6255;--gold:#e9b949;--ink:#18302c;--muted:#63736f;--paper:#f3f7f5;--card:#fff;--line:#e2eae5;--soft:#eaf3ee;--danger:#a52c2c}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+    body.dark{--paper:#101b19;--card:#192925;--ink:#e7f0ec;--muted:#a9bbb3;--line:#30443d;--soft:#223b32;color:var(--ink)}
+    a{color:var(--green2)}body.dark a{color:#9ed9c0}
+    .site-header{background:linear-gradient(120deg,var(--green),var(--green2));color:#fff;padding:18px}
+    .header-inner,.container{max-width:1150px;margin:auto}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .brand{font-weight:800;letter-spacing:.05em}.brand small{display:block;font-size:11px;letter-spacing:.16em;color:#dcebe6}
+    .header-actions{display:flex;gap:8px;flex-wrap:wrap}.btn,button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .btn-light{background:#fff;color:var(--green);text-decoration:none}.btn-green{background:var(--green);color:#fff}.btn-soft{background:var(--soft);color:var(--green)}body.dark .btn-soft{color:#d7eee3}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .container{padding:25px 16px 50px}.welcome{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:23px;margin-bottom:18px}
+    h1,h2,h3{line-height:1.2;color:var(--green)}body.dark h1,body.dark h2,body.dark h3{color:#b8e2cf}
+    h1{margin:0 0 8px;font-size:clamp(1.65rem,4vw,2.4rem)}h2{font-size:1.2rem;margin:0 0 12px}h3{font-size:1.05rem;margin:0 0 8px}
+    .muted{color:var(--muted)}.welcome p{margin:5px 0}.account-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0}
+    .stat,.panel,.class-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px}
+    .stat strong{display:block;font-size:1.65rem;color:var(--green)}body.dark .stat strong{color:#b8e2cf}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 0 12px;margin-bottom:12px}
+    .tab{white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 13px;border-radius:9px}
+    .tab[aria-selected="true"]{background:var(--green);color:white;border-color:var(--green)}
+    .panel{margin-bottom:16px}.panel[hidden]{display:none!important}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+    textarea{min-height:90px;resize:vertical}.field{display:grid;gap:5px;margin:10px 0}.field label{font-weight:700;font-size:.9rem}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .class-grid,.item-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}
+    .class-card{border-top:4px solid var(--green2)}.class-card p{margin:7px 0;color:var(--muted);overflow-wrap:anywhere}
+    .pill{display:inline-block;border-radius:30px;padding:4px 9px;background:var(--soft);color:var(--green);font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+    body.dark .pill{color:#d7eee3}.countdown{font-weight:800;color:var(--green2)}body.dark .countdown{color:#a6dfc2}
+    .item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+    .item p{margin:5px 0;overflow-wrap:anywhere}.message-list{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+    .message{padding:10px;border-bottom:1px solid var(--line)}.message:last-child{border:0}
+    .message small{color:var(--muted)}.empty,.notice{padding:14px;border-radius:9px;background:var(--soft);color:var(--ink)}
+    .notice{margin:12px 0}.warning{background:#fff5dc;color:#674d13}.error{background:#ffeded;color:#8b2020}
+    .hidden{display:none!important}.auth-box{max-width:520px;margin:35px auto;background:var(--card);padding:25px;border-radius:14px;text-align:center;border:1px solid var(--line)}
+    footer{background:var(--green);color:#fff;text-align:center;padding:20px;font-size:13px}
+    .inline-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .quiz-option{display:block;padding:8px 0}.quiz-option input{width:auto;margin-right:7px}
+    @media(max-width:600px){.container{padding:17px 12px 35px}.welcome{padding:18px}.header-inner{align-items:flex-start}.header-actions{width:100%}.header-actions>*{flex:1;text-align:center}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">PEARLSHORE ACADEMY<small>LEARN • EXPLORE • EXCEL</small></div>
+    <div class="header-actions">
+      <a class="btn btn-light" href="/practicals/index.html">Student Dashboard</a>
+      <button class="btn-light" id="themeToggle" type="button" aria-pressed="false">🌙 Dark mode</button>
+      <button class="btn-light" id="signOutBtn" type="button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="authMessage" class="auth-box" hidden>
+    <h2>Sign-in required</h2>
+    <p>Please sign in to access Pearlshore Academy's Live Science Classroom.</p>
+    <a class="btn btn-green" href="/practicals/login.html">Go to login</a>
+  </section>
+
+  <section id="appContent" hidden>
+    <section class="welcome">
+      <span class="pill">SCIENCE DEPARTMENT</span>
+      <h1>Live Science Classroom</h1>
+      <p class="muted">Your virtual learning centre for live lessons, discussions, revision and learning resources.</p>
+      <div class="account-row">
+        <div><strong id="studentGreeting">Welcome</strong><div class="muted" id="accountMeta">Loading your account…</div></div>
+        <span class="pill" id="roleBadge">Student</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Classroom summary">
+      <div class="stat"><span class="muted">Scheduled lessons</span><strong id="statLessons">—</strong></div>
+      <div class="stat"><span class="muted">Upcoming lessons</span><strong id="statUpcoming">—</strong></div>
+      <div class="stat"><span class="muted">Resources</span><strong id="statResources">—</strong></div>
+      <div class="stat"><span class="muted">Announcements</span><strong id="statAnnouncements">—</strong></div>
+    </section>
+
+    <nav class="tabs" aria-label="Classroom sections">
+      <button class="tab" data-tab="timetable" aria-selected="true">Timetable</button>
+      <button class="tab" data-tab="discussion" aria-selected="false">Discussion</button>
+      <button class="tab" data-tab="resources" aria-selected="false">Resources</button>
+      <button class="tab" data-tab="quiz" aria-selected="false">Quizzes</button>
+      <button class="tab" data-tab="attendance" aria-selected="false">Attendance</button>
+      <button class="tab" data-tab="announcements" aria-selected="false">Announcements</button>
+      <button class="tab" data-tab="admin" id="adminTab" aria-selected="false" hidden>Admin</button>
+    </nav>
+
+    <section class="panel" id="panel-timetable">
+      <div class="toolbar"><h2>Live timetable</h2><button class="btn-soft" id="refreshClasses" type="button">Refresh</button></div>
+      <div id="classMessage" class="muted" role="status">Loading scheduled classes…</div>
+      <div id="classList" class="class-grid"></div>
+      <div class="notice">Countdowns use your device's local time. Confirm lesson times with your teacher if your device time zone is incorrect.</div>
+    </section>
+
+    <section class="panel" id="panel-discussion" hidden>
+      <h2>Teacher–student discussion</h2>
+      <p class="muted">Keep discussions respectful and related to your lessons.</p>
+      <label class="field"><span>Choose a lesson</span><select id="discussionClass"></select></label>
+      <div id="discussionList" class="message-list" aria-live="polite">Select a lesson to view discussion.</div>
+      <form id="discussionForm">
+        <label class="field"><span>Your message</span><textarea id="discussionText" maxlength="2000" required placeholder="Ask a science question or contribute to the discussion…"></textarea></label>
+        <button class="btn-green" type="submit">Post message</button>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-resources" hidden>
+      <h2>Learning materials and downloads</h2>
+      <div id="resourceList">Loading learning materials…</div>
+    </section>
+
+    <section class="panel" id="panel-quiz" hidden>
+      <h2>Science quizzes and revision</h2>
+      <div id="quizList">Loading quizzes…</div>
+      <div id="quizArea"></div>
+    </section>
+
+    <section class="panel" id="panel-attendance" hidden>
+      <h2>Attendance tracking</h2>
+      <p class="muted">Check in only when your teacher has instructed your class to do so.</p>
+      <label class="field"><span>Choose a lesson</span><select id="attendanceClass"></select></label>
+      <button class="btn-green" id="checkInBtn" type="button">Record my attendance</button>
+      <div id="attendanceMessage" class="notice" role="status">Choose a lesson to continue.</div>
+    </section>
+
+    <section class="panel" id="panel-announcements" hidden>
+      <h2>Teacher announcements</h2>
+      <div id="announcementList">Loading announcements…</div>
+    </section>
+
+    <section class="panel" id="panel-admin" hidden>
+      <h2>Administrator classroom management</h2>
+      <div class="notice warning">Administrator controls are available only to accounts approved by the school's existing is_academy_admin() function.</div>
+      <h3>Schedule and publish a live lesson</h3>
+      <form id="lessonForm">
+        <div class="field"><label for="lessonTitle">Lesson title</label><input id="lessonTitle" maxlength="180" required></div>
+        <div class="form-grid">
+          <div class="field"><label for="lessonSubject">Subject</label><select id="lessonSubject"><option>Biology</option><option>Intermediate Science</option><option>General Science</option></select></div>
+          <div class="field"><label for="lessonClass">Class</label><select id="lessonClass"><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SSS1</option><option>SSS2</option><option>SSS3</option></select></div>
+          <div class="field"><label for="lessonDate">Date</label><input id="lessonDate" type="date" required></div>
+          <div class="field"><label for="lessonStart">Start time</label><input id="lessonStart" type="time" required></div>
+          <div class="field"><label for="lessonEnd">End time</label><input id="lessonEnd" type="time" required></div>
+          <div class="field"><label for="lessonPlatform">Meeting platform</label><select id="lessonPlatform"><option>Zoom</option><option>Google Meet</option><option>Microsoft Teams</option><option>Other</option></select></div>
+        </div>
+        <div class="field"><label for="lessonDescription">Description</label><textarea id="lessonDescription" maxlength="3000"></textarea></div>
+        <div class="field"><label for="lessonMeetingUrl">Meeting URL (HTTPS)</label><input id="lessonMeetingUrl" type="url" placeholder="https://…"></div>
+        <div class="field"><label for="lessonRecordingUrl">Recording URL (optional)</label><input id="lessonRecordingUrl" type="url" placeholder="https://…"></div>
+        <button class="btn-green" type="submit">Publish live lesson</button>
+      </form>
+      <hr>
+      <h3>Create a science revision quiz</h3>
+      <form id="quizForm">
+        <div class="field"><label for="newQuizTitle">Quiz title</label><input id="newQuizTitle" maxlength="180" required></div>
+        <div class="form-grid">
+          <div class="field"><label for="newQuizSubject">Subject</label><select id="newQuizSubject"><option>Biology</option><option>Intermediate Science</option><option>General Science</option></select></div>
+          <div class="field"><label for="newQuizClass">Class</label><select id="newQuizClass"><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SSS1</option><option>SSS2</option><option>SSS3</option></select></div>
+        </div>
+        <div class="field"><label for="newQuizDescription">Instructions / description</label><input id="newQuizDescription" maxlength="500"></div>
+        <div class="field"><label for="newQuizQuestions">Questions (one per line)</label><textarea id="newQuizQuestions" required placeholder="Question text || Option A || Option B || correct option number (1 or 2) || Explanation"></textarea><small class="muted">Use || between fields. Add at least two options and give the correct option number starting from 1.</small></div>
+        <button class="btn-green" type="submit">Create and publish quiz</button>
+      </form>
+      <hr>
+      <h3>Publish an announcement</h3>
+      <form id="announcementForm">
+        <div class="field"><label for="announcementTitle">Title</label><input id="announcementTitle" maxlength="160" required></div>
+        <div class="field"><label for="announcementBody">Announcement</label><textarea id="announcementBody" maxlength="5000" required></textarea></div>
+        <div class="field"><label for="announcementClass">Target class (leave blank for all classes)</label><select id="announcementClass"><option value="">All classes</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SSS1</option><option>SSS2</option><option>SSS3</option></select></div>
+        <button class="btn-green" type="submit">Publish announcement</button>
+      </form>
+      <hr>
+      <h3>Add a learning resource</h3>
+      <form id="resourceForm">
+        <div class="field"><label for="resourceTitle">Resource title</label><input id="resourceTitle" maxlength="180" required></div>
+        <div class="form-grid">
+          <div class="field"><label for="resourceSubject">Subject</label><select id="resourceSubject"><option>Biology</option><option>Intermediate Science</option><option>General Science</option></select></div>
+          <div class="field"><label for="resourceClass">Target class</label><select id="resourceClass"><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SSS1</option><option>SSS2</option><option>SSS3</option></select></div>
+        </div>
+        <div class="field"><label for="resourceUrl">Resource URL (HTTPS)</label><input id="resourceUrl" type="url" placeholder="https://…" required></div>
+        <button class="btn-green" type="submit">Add resource</button>
+      </form>
+      <hr>
+      <h3>Classroom overview</h3>
+      <p class="muted">Use your existing admin tools to create, edit, schedule and publish lessons in academy_live_classes. This page displays published lessons and does not expose service-role credentials.</p>
+      <div id="adminStatus" class="notice">Administrator tools ready.</div>
+    </section>
+  </section>
+</main>
+
+<footer>© 2026 - 2027 Pearlshore Academy. All Rights Reserved.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/live.js"></script>
+</body>
+</html>
