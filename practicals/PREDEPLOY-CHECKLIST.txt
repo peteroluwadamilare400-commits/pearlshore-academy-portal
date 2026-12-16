@@ -1,0 +1,350 @@
+PEARLSHORE ACADEMY
+
+PRE-DEPLOYMENT CHECKLIST
+
+Application: Pearlshore Academy Educational Portal
+Repository: peteroluwadamilare400-commits/pearlshore-academy-portal
+Production Branch: main
+Hosting: Netlify
+Database & Authentication: Supabase
+Research Provider: OpenAlex
+Deployment Target: December 20, 2026
+
+---
+
+1. PROJECT FILE STRUCTURE
+
+Verify that the following files exist in the GitHub repository.
+
+Root directory
+
+- [ ] index.html
+- [ ] login.html
+- [ ] biology-practicals.html
+- [ ] netlify.toml
+- [ ] README.md
+- [ ] DEPLOYMENT NOTE.md
+- [ ] PREDEPLOY-CHECKLIST.txt
+- [ ] SUPABASE-SETUP.md
+- [ ] REDEPLOYMENT-CHECKLIST.md
+
+Practicals directory
+
+- [ ] practicals/index.html
+- [ ] practicals/admin.html
+- [ ] practicals/login.html (if used)
+- [ ] practicals/forgot-password.html
+- [ ] practicals/reset-password.html
+- [ ] practicals/admin-reset-password.html
+- [ ] practicals/live.html
+- [ ] practicals/science.html
+
+JavaScript directory
+
+- [ ] js/supabase.js
+- [ ] js/auth.js
+- [ ] js/login.js
+- [ ] js/dashboard.js
+- [ ] js/admin.js
+- [ ] js/live.js
+- [ ] js/forgot-password.js
+- [ ] js/admin-reset-password.js
+- [ ] js/protect-practicals.js
+
+Assets directory
+
+- [ ] assets/style.css
+- [ ] All referenced images and other required assets
+
+Netlify Functions
+
+- [ ] netlify/functions/science-search.mjs
+
+---
+
+2. HTML AND JAVASCRIPT VERIFICATION
+
+- [ ] All HTML files open without errors.
+- [ ] All JavaScript files are uploaded to GitHub.
+- [ ] JavaScript import paths are correct.
+- [ ] No missing CSS or image files.
+- [ ] No duplicate script declarations.
+- [ ] Supabase CDN loads before dependent scripts.
+- [ ] window.supabaseClient is initialized correctly.
+- [ ] Browser console has no critical errors.
+- [ ] Navigation links point to the correct pages.
+- [ ] Mobile and desktop layouts work correctly.
+
+---
+
+3. SUPABASE CONFIGURATION
+
+Project configuration
+
+- [ ] Supabase project URL is correct.
+- [ ] Publishable key is configured in browser JavaScript.
+- [ ] Secret/service-role keys are never exposed in browser code.
+- [ ] Authentication is enabled.
+- [ ] Email/password registration works.
+- [ ] Email confirmation works.
+
+Authentication URLs
+
+Verify the following redirect URLs:
+
+- [ ] /practicals/
+- [ ] /practicals/login.html
+- [ ] /practicals/index.html
+- [ ] /practicals/reset-password.html
+- [ ] /practicals/admin-reset-password.html
+- [ ] /practicals/forgot-password.html
+- [ ] /practicals/admin.html
+
+Set the production Site URL to:
+
+https://rococo-tartufo-369880.netlify.app/practicals/
+
+Database tables
+
+Confirm that the following tables exist:
+
+- [ ] academy_student_profiles
+- [ ] academy_assignment_submissions
+- [ ] academy_assignments
+- [ ] academy_exam_results
+- [ ] academy_website_settings
+- [ ] academy_live_classes
+- [ ] science_search_history
+- [ ] user_roles
+
+Database security
+
+- [ ] Row Level Security (RLS) enabled.
+- [ ] Student data protected.
+- [ ] Students can access only authorized academic records.
+- [ ] Admin privileges properly restricted.
+- [ ] Students cannot modify protected profile information.
+- [ ] Assignment submission policies tested.
+- [ ] Exam result policies tested.
+- [ ] Science search history restricted to individual users.
+- [ ] Live classroom access policies verified.
+
+---
+
+4. AUTHENTICATION TESTING
+
+- [ ] Student registration works.
+- [ ] Student login works.
+- [ ] Invalid login displays an error.
+- [ ] Student dashboard loads correctly.
+- [ ] Student greeting displays correctly.
+- [ ] Logout works.
+- [ ] Forgot-password form works.
+- [ ] Password recovery email arrives.
+- [ ] Password reset redirects correctly.
+- [ ] Admin login works.
+- [ ] Unauthorized users cannot access admin pages.
+- [ ] Protected practicals require authentication.
+
+---
+
+5. PEARLSHORE ACADEMIC FEATURES
+
+Biology Practical
+
+- [ ] Biology practical resources load.
+- [ ] Practical materials display correctly.
+- [ ] Students can access authorized resources.
+
+Intermediate Science
+
+- [ ] JSS1–JSS3 resources available.
+- [ ] Science practical materials load.
+- [ ] Student assignments display correctly.
+
+Assignments and examinations
+
+- [ ] Assignment creation works.
+- [ ] Assignment submission works.
+- [ ] Student examination results display correctly.
+- [ ] Class-based access restrictions work.
+
+---
+
+6. LIVE CLASSROOM VERIFICATION
+
+File: practicals/live.html
+JavaScript: js/live.js
+
+- [ ] Student dashboard.
+- [ ] Live lesson timetable.
+- [ ] Lesson countdown.
+- [ ] Teacher–student discussion.
+- [ ] Learning materials and downloads.
+- [ ] Science quizzes and revision.
+- [ ] Attendance tracking.
+- [ ] Teacher announcements.
+- [ ] Admin classroom management.
+- [ ] Lesson recordings.
+- [ ] Dark mode.
+- [ ] Supabase live-class integration.
+- [ ] Authentication protection.
+- [ ] RLS policies for new classroom tables.
+- [ ] Mobile responsiveness.
+
+---
+
+7. OPENALEX RESEARCH SEARCH
+
+File: practicals/science.html
+Function: netlify/functions/science-search.mjs
+
+- [ ] OpenAlex API integration configured.
+- [ ] OPENALEX_API_KEY saved in Netlify environment variables, if required by the selected API configuration.
+- [ ] API key not exposed in browser JavaScript.
+- [ ] Research search endpoint works.
+- [ ] Search term validation works.
+- [ ] Maximum search length: 150 characters.
+- [ ] Maximum results: 8.
+- [ ] Abstract reconstruction works.
+- [ ] Search history saves correctly.
+- [ ] Search history RLS policies verified.
+- [ ] API errors handled properly.
+- [ ] Results display correctly on mobile.
+
+---
+
+8. NETLIFY CONFIGURATION
+
+Repository: pearlshore-academy-portal
+
+Build settings:
+
+- [ ] Base directory: blank
+- [ ] Build command: blank
+- [ ] Publish directory: .
+- [ ] Functions directory: netlify/functions
+- [ ] Production branch: main
+- [ ] GitHub repository connected.
+
+Environment variables
+
+Check the required variables:
+
+- [ ] OPENALEX_API_KEY (if using an API key).
+- [ ] Any additional server-side variables required by deployed functions.
+
+Do not put secret API keys in HTML or public JavaScript files.
+
+netlify.toml
+
+- [ ] Build configuration verified.
+- [ ] Publish directory verified.
+- [ ] Functions directory verified.
+- [ ] Root redirect to /practicals/ works.
+- [ ] Science search API redirect works.
+
+Expected API route:
+
+/api/science-search
+
+Expected function destination:
+
+/.netlify/functions/science-search
+
+---
+
+9. SECURITY AUDIT
+
+- [ ] No Supabase service-role key exposed.
+- [ ] No private API keys committed to GitHub.
+- [ ] Authentication enforced on protected pages.
+- [ ] Admin permissions checked server-side or through secure database policies.
+- [ ] RLS policies tested with student and admin accounts.
+- [ ] User input validation implemented.
+- [ ] Serverless function handles invalid requests.
+- [ ] Error messages do not expose sensitive information.
+- [ ] HTTPS enabled.
+
+---
+
+10. MOBILE AND BROWSER TESTING
+
+- [ ] Android Chrome tested.
+- [ ] Desktop Chrome tested.
+- [ ] Navigation tested.
+- [ ] Login forms tested.
+- [ ] Dashboard tested.
+- [ ] Science search tested.
+- [ ] Live classroom tested.
+- [ ] Downloads tested.
+- [ ] Dark mode tested.
+- [ ] No horizontal overflow.
+- [ ] Buttons and links work correctly.
+
+---
+
+11. FINAL DEPLOYMENT TEST
+
+Before production deployment:
+
+- [ ] All updated files committed to GitHub.
+- [ ] All changes merged into main.
+- [ ] GitHub repository synchronized.
+- [ ] Netlify deployment settings verified.
+- [ ] Supabase production URLs verified.
+- [ ] Environment variables verified.
+- [ ] Netlify build successful.
+- [ ] Netlify Functions deployed successfully.
+- [ ] Website loads over HTTPS.
+- [ ] Student registration tested.
+- [ ] Student login tested.
+- [ ] Admin login tested.
+- [ ] Password recovery tested.
+- [ ] Academic resources tested.
+- [ ] Live classroom tested.
+- [ ] OpenAlex search tested.
+- [ ] Database security tested.
+
+---
+
+12. PRODUCTION WEBSITE
+
+Pearlshore Academy:
+
+https://rococo-tartufo-369880.netlify.app/practicals/
+
+GitHub Repository:
+
+https://github.com/peteroluwadamilare400-commits/pearlshore-academy-portal
+
+---
+
+13. DEPLOYMENT APPROVAL
+
+Project: Pearlshore Academy
+
+Deployment readiness:
+
+[ ] Not started
+[ ] Development completed
+[ ] Configuration verified
+[ ] Security audit completed
+[ ] Testing completed
+[ ] Ready for production
+[ ] Successfully deployed
+
+Deployment target: December 20, 2026
+
+Final approval:
+
+Project Owner: ______________________
+
+Date: ______________________________
+
+Signature: __________________________
+
+---
+
+END OF PRE-DEPLOYMENT CHECKLIST
+PEARLSHORE ACADEMY © 2026–2027
