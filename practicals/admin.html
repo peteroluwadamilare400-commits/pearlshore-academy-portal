@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+
+  <title>Administrator Dashboard | Pearlshore Academy</title>
+
+  <meta name="description"
+        content="Pearlshore Academy administrator dashboard for managing students, assignments, examination results and live classes.">
+
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f2f5fa;
+      color: #243247;
+      font-family: Arial, sans-serif;
+    }
+
+    .admin-header {
+      background: #102a43;
+      color: white;
+      padding: 22px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .admin-header h1 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .admin-header p {
+      margin: 6px 0 0;
+      color: #d5e2f0;
+      font-size: 13px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    button, .nav-link {
+      border: none;
+      border-radius: 7px;
+      padding: 11px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .refresh-btn {
+      background: #e3edf8;
+      color: #102a43;
+    }
+
+    .logout-btn {
+      background: #c0392b;
+      color: white;
+    }
+
+    .container {
+      width: min(1200px, 94%);
+      margin: 28px auto;
+    }
+
+    .welcome-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 23px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    }
+
+    .welcome-card h2 {
+      margin: 0 0 8px;
+      color: #102a43;
+    }
+
+    .welcome-card p {
+      margin: 5px 0;
+      color: #65758b;
+      overflow-wrap: anywhere;
+    }
+
+    #dashboardMessage,
+    #studentMessage {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #52677d;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      border-left: 5px solid #176b87;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    }
+
+    .stat-card h3 {
+      margin: 0;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 13px;
+      color: #102a43;
+      font-size: 30px;
+    }
+
+    .section-card {
+      background: white;
+      padding: 22px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    }
+
+    .section-card h2 {
+      margin: 0 0 17px;
+      color: #102a43;
+      font-size: 19px;
+    }
+
+    .search-area {
+      margin-bottom: 16px;
+    }
+
+    .search-area input {
+      width: 100%;
+      max-width: 420px;
+      padding: 12px;
+      border: 1px solid #d5deea;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 13px;
+      text-align: left;
+      border-bottom: 1px solid #e8edf3;
+    }
+
+    th {
+      background: #edf3f9;
+      color: #102a43;
+      font-weight: bold;
+    }
+
+    td {
+      color: #475569;
+    }
+
+    .navigation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .nav-link {
+      background: #102a43;
+      color: white;
+      text-align: center;
+      display: block;
+    }
+
+    .nav-link:hover,
+    button:hover {
+      opacity: .88;
+    }
+
+    .admin-footer {
+      text-align: center;
+      padding: 25px 12px;
+      background: #102a43;
+      color: #d5e2f0;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .navigation-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .admin-header {
+        align-items: flex-start;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card strong {
+        font-size: 24px;
+      }
+
+      .section-card {
+        padding: 15px;
+      }
+    }
+  </style>
+
+  <!-- Load Supabase before application scripts -->
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+  </script>
+
+  <script defer src="../js/supabase.js"></script>
+  <script defer src="../js/admin.js"></script>
+</head>
+
+<body>
+
+  <!-- ADMIN HEADER -->
+  <header class="admin-header">
+
+    <div>
+      <h1>Pearlshore Academy</h1>
+      <p>Administrator Control Panel</p>
+    </div>
+
+    <div class="header-actions">
+
+      <button type="button"
+              class="refresh-btn"
+              id="refreshBtn">
+        ↻ Refresh Dashboard
+      </button>
+
+      <button type="button"
+              class="logout-btn"
+              id="logoutBtn">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <!-- ADMIN INFORMATION -->
+    <section class="welcome-card">
+
+      <h2>Welcome, Administrator</h2>
+
+      <p>
+        Administrator:
+        <strong id="adminName">Loading...</strong>
+      </p>
+
+      <p>
+        Email:
+        <span id="adminEmail">Loading...</span>
+      </p>
+
+      <div id="dashboardMessage"
+           role="status"
+           aria-live="polite">
+        Verifying administrator access...
+      </div>
+
+    </section>
+
+    <!-- DASHBOARD STATISTICS -->
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <h3>Total Students</h3>
+        <strong id="studentCount">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <h3>Total Assignments</h3>
+        <strong id="assignmentCount">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <h3>Examination Results</h3>
+        <strong id="resultCount">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <h3>Live Classes</h3>
+        <strong id="liveClassCount">0</strong>
+      </article>
+
+    </section>
+
+    <!-- STUDENT MANAGEMENT -->
+    <section class="section-card">
+
+      <h2>Student Management</h2>
+
+      <div class="search-area">
+
+        <input
+          type="search"
+          id="searchStudent"
+          placeholder="Search students by name or class..."
+          aria-label="Search students">
+
+      </div>
+
+      <div id="studentMessage"
+           role="status"
+           aria-live="polite">
+      </div>
+
+      <div class="table-wrapper">
+
+        <table id="studentTable">
+
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Email</th>
+              <th>Class</th>
+              <th>Student ID</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td colspan="4">
+                Loading student records...
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- LIVE CLASS MANAGEMENT -->
+    <section class="section-card">
+
+      <h2>Live Classroom Management</h2>
+
+      <div class="table-wrapper">
+
+        <table id="liveClassTable">
+
+          <thead>
+            <tr>
+              <th>Lesson Title</th>
+              <th>Subject</th>
+              <th>Class</th>
+              <th>Date</th>
+              <th>Start Time</th>
+              <th>Platform</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td colspan="7">
+                Loading live classroom records...
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- ADMIN NAVIGATION -->
+    <section class="section-card">
+
+      <h2>Academy Management</h2>
+
+      <div class="navigation-grid">
+
+        <a class="nav-link" href="index.html">
+          Student Dashboard
+        </a>
+
+        <a class="nav-link" href="live.html">
+          Live Classroom
+        </a>
+
+        <a class="nav-link" href="science.html">
+          Research Search
+        </a>
+
+        <a class="nav-link" href="biology-practicals.html">
+          Biology Practicals
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="admin-footer">
+    © 2026 - 2027 Pearlshore Academy. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
