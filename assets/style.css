@@ -1,0 +1,492 @@
+
+/* =====================================================
+   PEARLSHORE ACADEMY
+   GLOBAL STYLESHEET
+   Version: 2.0
+   ===================================================== */
+
+:root {
+  --primary: #092fe0;
+  --primary-dark: #101747;
+  --secondary: #123b35;
+  --accent: #e8efff;
+  --background: #f5f7ff;
+  --surface: #ffffff;
+  --text: #20243a;
+  --muted: #667085;
+  --border: #e5e8f2;
+  --success: #15803d;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --radius: 12px;
+  --shadow: 0 12px 36px #17224a12;
+}
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.55 Arial, sans-serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* HEADINGS */
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--primary-dark);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  margin: 18px 0 6px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+p {
+  color: var(--muted);
+}
+
+/* AUTHENTICATION PAGES */
+
+body.auth-page {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.auth-card {
+  width: min(100%, 430px);
+  background: var(--surface);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.auth-card.wide {
+  width: min(100%, 680px);
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: .08em;
+  color: var(--primary-dark);
+  font-size: 13px;
+}
+
+/* FORMS */
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px;
+  border: 1px solid #cbd1e2;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px #092fe020;
+}
+
+/* BUTTONS */
+
+button,
+.primary-link {
+  display: inline-block;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+button:hover,
+.primary-link:hover {
+  background: #0725b5;
+  text-decoration: none;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+button.full,
+.primary-link.full {
+  display: block;
+  width: 100%;
+}
+
+button.secondary {
+  background: var(--secondary);
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+/* MESSAGES */
+
+#message,
+.message {
+  min-height: 24px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.success {
+  color: var(--success);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.warning {
+  color: var(--warning);
+}
+
+/* MAIN LAYOUT */
+
+.container {
+  width: min(100% - 32px, 1200px);
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.page-header {
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 16px 24px;
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+.navbar a {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 18px;
+}
+
+.dashboard-card,
+.card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dashboard-card h3,
+.card h3 {
+  margin-top: 0;
+}
+
+.stat-number {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* TABLES */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+
+th,
+td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #edf1ff;
+  color: var(--primary-dark);
+}
+
+/* BADGES */
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.badge.success {
+  background: #dcfce7;
+}
+
+.badge.warning {
+  background: #fef3c7;
+}
+
+.badge.danger {
+  background: #fee2e2;
+}
+
+/* CLASSROOM AND LEARNING */
+
+.lesson-card,
+.assignment-card,
+.material-card {
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.lesson-card h3 {
+  margin-top: 0;
+}
+
+.resource-list {
+  display: grid;
+  gap: 12px;
+}
+
+/* CHAT */
+
+.chat-container {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.chat-messages {
+  height: 300px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #f5f7ff;
+  border-radius: 9px;
+}
+
+.chat-message {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: #e8efff;
+  border-radius: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 22px;
+  margin-top: 35px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+  --background: #101525;
+  --surface: #1b2438;
+  --text: #f1f5f9;
+  --muted: #b5bfd0;
+  --border: #344057;
+  --primary-dark: #dbe5ff;
+  --accent: #293957;
+  background: var(--background);
+  color: var(--text);
+}
+
+.dark-mode .auth-card,
+.dark-mode .card,
+.dark-mode .dashboard-card,
+.dark-mode .lesson-card,
+.dark-mode .assignment-card,
+.dark-mode .material-card,
+.dark-mode .chat-container {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background: #111a2c;
+  color: #fff;
+  border-color: var(--border);
+}
+
+.dark-mode th {
+  background: #293957;
+  color: #fff;
+}
+
+.dark-mode td {
+  color: var(--text);
+}
+
+.dark-mode .chat-messages {
+  background: #111a2c;
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 3px solid #6b8aff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  body.auth-page {
+    padding: 14px;
+  }
+
+  .auth-card {
+    padding: 23px;
+  }
+
+  .container {
+    width: min(100% - 24px, 1200px);
+  }
+
+  .navbar {
+    padding: 14px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    padding: 18px;
+  }
+
+  button,
+  .primary-link {
+    min-height: 44px;
+  }
+}
