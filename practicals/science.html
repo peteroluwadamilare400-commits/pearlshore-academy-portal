@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b35">
+
+  <meta name="description"
+        content="Pearlshore Academy scholarly research portal powered by OpenAlex.">
+
+  <title>Science Research Search | Pearlshore Academy</title>
+
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f2f6f5;
+      color: #172b29;
+    }
+
+    header {
+      background: #123b35;
+      color: white;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 27px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+    }
+
+    main {
+      width: min(100% - 30px, 900px);
+      margin: 28px auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: #12634f;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.06);
+    }
+
+    h2, h3 {
+      color: #123b35;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 17px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 9px;
+      border: 1px solid #ccd8d4;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #123b35;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover:not(:disabled) {
+      background: #19594c;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .muted {
+      color: #52635f;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    #status {
+      padding: 12px;
+      margin-top: 16px;
+      background: #edf5f2;
+      border-radius: 7px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .source {
+      padding: 18px 0;
+      border-bottom: 1px solid #dce5e2;
+    }
+
+    .source:last-child {
+      border-bottom: none;
+    }
+
+    .source a {
+      color: #12634f;
+      font-weight: bold;
+      line-height: 1.5;
+      text-decoration: none;
+    }
+
+    .source a:hover {
+      text-decoration: underline;
+    }
+
+    .source p {
+      line-height: 1.6;
+    }
+
+    .open-access {
+      display: inline-block;
+      background: #e5f4ec;
+      color: #17663d;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .results-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .result-count {
+      color: #52635f;
+      font-size: 13px;
+    }
+
+    .empty-state {
+      padding: 20px;
+      background: #f5f8f7;
+      border-radius: 8px;
+      text-align: center;
+      color: #52635f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #52635f;
+      font-size: 13px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media(max-width:600px) {
+      header h1 {
+        font-size: 22px;
+      }
+
+      .card {
+        padding: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-brand">
+    <div>
+      <h1>Pearlshore Academy</h1>
+      <p>OpenAlex Scholarly Research Search</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <a class="back-link" href="index.html">
+    ← Back to Practicals Dashboard
+  </a>
+
+  <!-- SEARCH SECTION -->
+
+  <section class="card">
+
+    <h2>Scientific Research Portal</h2>
+
+    <p class="muted">
+      Explore academic publications, scientific discoveries
+      and scholarly research records using OpenAlex.
+      Search results provide research references and abstracts,
+      not AI-generated scientific answers.
+    </p>
+
+    <form id="scienceForm">
+
+      <label for="subject">Select Science Subject</label>
+
+      <select id="subject" name="subject" required>
+        <option value="General Science">General Science</option>
+        <option value="Biology">Biology</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Physics">Physics</option>
+        <option value="Environmental Science">
+          Environmental Science
+        </option>
+      </select>
+
+      <label for="scienceTerm">
+        Research Topic or Scientific Term
+      </label>
+
+      <input
+        type="search"
+        id="scienceTerm"
+        name="term"
+        minlength="2"
+        maxlength="150"
+        placeholder="e.g. Photosynthesis in green plants"
+        autocomplete="off"
+        required
+      >
+
+      <button type="submit" id="searchButton" disabled>
+        Search OpenAlex
+      </button>
+
+      <p id="status" role="status" aria-live="polite">
+        Checking your account...
+      </p>
+
+    </form>
+
+  </section>
+
+  <!-- SEARCH RESULTS -->
+
+  <section class="card" id="resultCard" hidden>
+
+    <div class="results-heading">
+      <h2>Research Results</h2>
+      <span id="resultCount" class="result-count"></span>
+    </div>
+
+    <h3>Research Summary</h3>
+
+    <p id="answer" aria-live="polite"></p>
+
+    <h3>Scholarly Publications</h3>
+
+    <div id="sources"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 - 2027 Pearlshore Academy. All Rights Reserved.
+</footer>
+
+<!-- SUPABASE LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- SUPABASE CONFIGURATION -->
+
+<script src="../js/supabase.js"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  const form = document.getElementById("scienceForm");
+  const termInput = document.getElementById("scienceTerm");
+  const subjectInput = document.getElementById("subject");
+  const button = document.getElementById("searchButton");
+  const statusBox = document.getElementById("status");
+
+  const resultCard = document.getElementById("resultCard");
+  const answerBox = document.getElementById("answer");
+  const sourcesBox = document.getElementById("sources");
+  const resultCount = document.getElementById("resultCount");
+
+  const client = window.supabaseClient;
+
+  let currentSession = null;
+  let requestInProgress = false;
+  let authSubscription = null;
+
+  function setStatus(message) {
+    statusBox.textContent = message;
+  }
+
+  function signedOut(message) {
+    currentSession = null;
+    button.disabled = true;
+
+    setStatus(
+      message || "Please sign in to access Research Search."
+    );
+  }
+
+  function signedIn(session) {
+    currentSession = session;
+    button.disabled = requestInProgress;
+
+    setStatus(
+      "You are signed in. Research Search is available."
+    );
+  }
+
+  async function initializeAuth() {
+
+    if (!client) {
+      signedOut(
+        "Supabase is unavailable. Check your supabase.js configuration."
+      );
+      return;
+    }
+
+    try {
+
+      const { data, error } = await client.auth.getSession();
+
+      if (error) throw error;
+
+      if (!data.session) {
+        signedOut("Please sign in to use Research Search.");
+      } else {
+        signedIn(data.session);
+      }
+
+      const { data: listener } =
+        client.auth.onAuthStateChange((event, session) => {
+
+          if (event === "SIGNED_OUT" || !session) {
+
+            signedOut(
+              "Your session has ended. Please sign in again."
+            );
+
+          } else {
+
+            signedIn(session);
+
+          }
+
+        });
+
+      authSubscription = listener.subscription;
+
+    } catch (error) {
+
+      console.error("Authentication error:", error);
+
+      signedOut("Unable to verify your account.");
+
+    }
+  }
+
+  function renderSources(sources) {
+
+    sourcesBox.replaceChildren();
+
+    if (!Array.isArray(sources) || sources.length === 0) {
+
+      const empty = document.createElement("div");
+
+      empty.className = "empty-state";
+
+      empty.textContent =
+        "No scholarly records found. Try another scientific topic.";
+
+      sourcesBox.appendChild(empty);
+
+      return;
+    }
+
+    for (const source of sources) {
+
+      if (!source || typeof source.url !== "string") continue;
+
+      let safeUrl;
+
+      try {
+
+        safeUrl = new URL(source.url);
+
+        if (
+          !["https:", "http:"].includes(safeUrl.protocol)
+        ) continue;
+
+      } catch {
+        continue;
+      }
+
+      const article = document.createElement("article");
+
+      article.className = "source";
+
+      const link = document.createElement("a");
+
+      link.href = safeUrl.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      link.textContent =
+        source.title || "Untitled scholarly publication";
+
+      article.appendChild(link);
+
+      const metadata = document.createElement("p");
+
+      metadata.className = "muted";
+
+      const metadataItems = [
+        source.year || "",
+        Array.isArray(source.authors)
+          ? source.authors.join(", ")
+          : "",
+        Number.isFinite(source.citedBy)
+          ? `Citations: ${source.citedBy}`
+          : ""
+      ].filter(Boolean);
+
+      metadata.textContent = metadataItems.join(" · ");
+
+      article.appendChild(metadata);
+
+      if (source.openAccess === true) {
+
+        const access = document.createElement("span");
+
+        access.className = "open-access";
+
+        access.textContent = "Open Access";
+
+        article.appendChild(access);
+      }
+
+      if (
+        typeof source.abstract === "string" &&
+        source.abstract.trim()
+      ) {
+
+        const abstractHeading = document.createElement("p");
+
+        abstractHeading.textContent = "Abstract";
+
+        abstractHeading.style.fontWeight = "bold";
+
+        article.appendChild(abstractHeading);
+
+        const abstract = document.createElement("p");
+
+        abstract.textContent = source.abstract;
+
+        abstract.className = "muted";
+
+        article.appendChild(abstract);
+      }
+
+      sourcesBox.appendChild(article);
+    }
+
+    if (!sourcesBox.children.length) {
+      sourcesBox.textContent =
+        "No displayable scholarly records were returned.";
+    }
+  }
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (requestInProgress) return;
+
+    const term = termInput.value.trim();
+
+    const subject = subjectInput.value;
+
+    if (term.length < 2 || term.length > 150) {
+
+      setStatus(
+        "Enter a research topic between 2 and 150 characters."
+      );
+
+      return;
+    }
+
+    if (!client || !currentSession) {
+
+      signedOut("Please sign in before searching.");
+
+      return;
+    }
+
+    requestInProgress = true;
+
+    button.disabled = true;
+
+    button.textContent = "Searching...";
+
+    resultCard.hidden = true;
+
+    setStatus("Connecting to OpenAlex...");
+
+    try {
+
+      const { data, error } = await client.auth.getSession();
+
+      if (error || !data.session) {
+
+        signedOut(
+          "Your session has expired. Please sign in again."
+        );
+
+        return;
+      }
+
+      currentSession = data.session;
+
+      setStatus("Searching scholarly publications...");
+
+      const response = await fetch(
+        "/.netlify/functions/science-search",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+
+            "Authorization":
+              `Bearer ${data.session.access_token}`
+          },
+
+          body: JSON.stringify({
+            term,
+            subject
+          })
+        }
+      );
+
+      const payload = await response.json().catch(() => ({}));
+
+      if (!response.ok || payload.success === false) {
+
+        throw new Error(
+          payload.error || "Research search failed."
+        );
+      }
+
+      answerBox.textContent =
+        payload.answer || "No research summary available.";
+
+      resultCount.textContent =
+        `${payload.resultCount ?? 0} scholarly works found`;
+
+      renderSources(payload.sources);
+
+      resultCard.hidden = false;
+
+      setStatus(
+        payload.historySaved
+          ? "Search completed successfully. History saved to your account."
+          : "Search completed. Search history could not be saved."
+      );
+
+    } catch (error) {
+
+      console.error("Research search error:", error);
+
+      setStatus(
+        error.message || "Unable to complete research search."
+      );
+
+    } finally {
+
+      requestInProgress = false;
+
+      button.disabled = !currentSession;
+
+      button.textContent = "Search OpenAlex";
+
+    }
+
+  });
+
+  initializeAuth();
+
+  window.addEventListener("pagehide", () => {
+    authSubscription?.unsubscribe();
+  });
+
+})();
+</script>
+
+</body>
+</html>
