@@ -68,7 +68,7 @@
       );
 
     // Global website configuration
-    window.PEARLSHORE_SITE_URL = SITE_URL;
+    window.PEARLSHORE_SITE_URL = https://pearlshore-academy-portal-2027.netlify.app/practicals/;
 
     console.info(
       "Pearlshore Academy Supabase initialized successfully."
