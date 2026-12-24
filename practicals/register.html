@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <title>Student Registration | Pearlshore Academy</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f8;
+      margin: 0;
+      padding: 24px;
+    }
+    .register-card {
+      max-width: 440px;
+      margin: 35px auto;
+      padding: 28px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px #00000012;
+    }
+    h1 { color: #123b35; text-align: center; }
+    label { display: block; margin-top: 16px; font-weight: bold; }
+    input, select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 7px;
+      border: 1px solid #ccd5d2;
+      border-radius: 7px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      background: #123b35;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; }
+    #message { margin-top: 18px; line-height: 1.5; }
+    .links { text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<main class="register-card">
+  <h1>Pearlshore Academy</h1>
+  <h2>Student Registration</h2>
+  <p>Create your student account to access the Academy portal.</p>
+
+  <form id="registerForm">
+    <label for="fullName">Full Name</label>
+    <input id="fullName" type="text"
+      autocomplete="name" required minlength="2">
+
+    <label for="registerEmail">Email Address</label>
+    <input id="registerEmail" type="email"
+      autocomplete="email" required>
+
+    <label for="registerClass">Select Class</label>
+    <select id="registerClass" required>
+      <option value="">Choose your class</option>
+      <option value="JSS1">JSS1</option>
+      <option value="JSS2">JSS2</option>
+      <option value="JSS3">JSS3</option>
+      <option value="SSS1">SSS1</option>
+      <option value="SSS2">SSS2</option>
+      <option value="SSS3">SSS3</option>
+    </select>
+
+    <label for="registerPassword">Create Password</label>
+    <input id="registerPassword" type="password"
+      autocomplete="new-password" required minlength="8">
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input id="confirmPassword" type="password"
+      autocomplete="new-password" required minlength="8">
+
+    <button id="registerButton" type="submit">
+      Create Student Account
+    </button>
+  </form>
+
+  <div id="message" role="status" aria-live="polite"></div>
+
+  <div class="links">
+    <a href="login.html">Already registered? Sign in</a>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/register.js"></script>
+
+</body>
+</html>
